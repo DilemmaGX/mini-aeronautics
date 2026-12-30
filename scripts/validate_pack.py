@@ -34,6 +34,7 @@ EXPECTED_MODS = {
     "nmoqTijg": ("Sophisticated Core", "both"),
     "lhGA9TYQ": ("Architectury API", "client"),
     "9s6osm5g": ("Cloth Config API", "client"),
+    "ordsPcFz": ("Kotlin for Forge", "client"),
     # Rendering and client-side optimization
     "AANobbMI": ("Sodium", "client"),
     "YL57xq9U": ("Iris Shaders", "client"),
@@ -42,6 +43,7 @@ EXPECTED_MODS = {
     "5ZwdcRci": ("ImmediatelyFast", "client"),
     "NNAgCjsB": ("Entity Culling", "client"),
     "LQ3K71Q1": ("Dynamic FPS", "client"),
+    "RLzHAoZe": ("Resourcify", "client"),
     # Shared / dedicated-server optimization and gameplay
     "uXXizFIs": ("FerriteCore", "both"),
     "nmDcB62a": ("ModernFix", "both"),
@@ -66,9 +68,18 @@ EXPECTED_MODS = {
     "Si9Uim4y": ("Detail Armor Bar Reconstructed", "client"),
     "1bokaNcj": ("Xaero's Minimap", "both"),
     "NcUtCpym": ("Xaero's World Map", "both"),
+    "ZcR9weSm": ("Dynamic Crosshair", "client"),
+    "O7RBXm3n": ("Inventory Profiles Next", "client"),
+    "onSQdWhM": ("libIPN", "client"),
     # Communication, moderation, and permissions
     "9eGKb6K1": ("Simple Voice Chat", "both"),
     "Vebnzrzj": ("LuckPerms", "server"),
+    "qpPoAL6m": ("Trade Cycling", "both"),
+}
+
+# project id -> (name, expected side)
+EXPECTED_RESOURCEPACKS = {
+    "yfDziwn1": ("Translations for Sodium", "client"),
 }
 
 
@@ -95,6 +106,35 @@ def load_mods(root: Path) -> dict[str, dict[str, Any]]:
         if project_id:
             mods[project_id] = data
     return mods
+
+
+def load_resourcepacks(root: Path) -> dict[str, dict[str, Any]]:
+    """Return resource pack metadata keyed by Modrinth project id."""
+    packs: dict[str, dict[str, Any]] = {}
+    for path in sorted((root / "resourcepacks").glob("*.pw.toml")):
+        data = load_toml(path)
+        data["_path"] = path
+        project_id = data.get("update", {}).get("modrinth", {}).get("mod-id")
+        if project_id:
+            packs[project_id] = data
+    return packs
+
+
+def load_external_files(root: Path) -> dict[str, dict[str, Any]]:
+    """Return packaged metadata keyed by its path inside the game directory."""
+    files: dict[str, dict[str, Any]] = {}
+    for folder, entries in (
+        ("mods", load_mods(root)),
+        ("resourcepacks", load_resourcepacks(root)),
+    ):
+        for data in entries.values():
+            files[f"{folder}/{data['filename']}"] = data
+    return files
+
+
+def _selected_for_side(entry_side: str, side: str) -> bool:
+    """Return whether an external file belongs in a universal or side-filtered export."""
+    return side == "both" or entry_side in {"both", side}
 
 
 class _ModlistParser(HTMLParser):
@@ -155,8 +195,10 @@ def validate_pack(root: Path, expect_version: str | None = None) -> list[str]:
     index = load_toml(index_path)
     index_entries = index.get("files", [])
     index_by_file = {entry["file"]: entry for entry in index_entries}
-    meta_paths = sorted((root / "mods").glob("*.pw.toml"))
-    if not meta_paths:
+    mod_paths = sorted((root / "mods").glob("*.pw.toml"))
+    pack_paths = sorted((root / "resourcepacks").glob("*.pw.toml"))
+    meta_paths = mod_paths + pack_paths
+    if not mod_paths:
         errors.append("no mod metadata found in mods/")
     try:
         display_names = expected_filenames(root)
@@ -165,7 +207,7 @@ def validate_pack(root: Path, expect_version: str | None = None) -> list[str]:
         display_names = {}
 
     seen_projects: set[str] = set()
-    for path in meta_paths:
+    for path in mod_paths:
         rel = path.relative_to(root).as_posix()
         entry = index_by_file.get(rel)
         if entry is None:
@@ -215,10 +257,66 @@ def validate_pack(root: Path, expect_version: str | None = None) -> list[str]:
         check(hash_format == "sha512", f"{rel}: download hash-format should be sha512")
         check(bool(re.fullmatch(r"[0-9a-f]{128}", str(download.get("hash", "")))), f"{rel}: download sha512 hash is invalid")
 
+    for path in pack_paths:
+        rel = path.relative_to(root).as_posix()
+        entry = index_by_file.get(rel)
+        if entry is None:
+            errors.append(f"{rel}: missing from index.toml")
+            continue
+        check(entry.get("metafile") is True, f"{rel}: index entry must be marked metafile")
+        check(entry.get("hash-format", index.get("hash-format", "")).lower() == "sha256", f"{rel}: index hash-format must be sha256")
+        check(entry.get("hash") == digest(path, "sha256"), f"{rel}: index hash is stale; run 'packwiz refresh'")
+
+        data = load_toml(path)
+        name = data.get("name")
+        filename = str(data.get("filename", ""))
+        side = data.get("side")
+        download = data.get("download", {})
+        update = data.get("update", {}).get("modrinth", {})
+        project_id = str(update.get("mod-id", ""))
+        pinned_version = str(update.get("version", ""))
+
+        check(bool(name), f"{rel}: missing name")
+        check(
+            bool(filename)
+            and Path(filename).name == filename
+            and filename.lower().endswith(".zip"),
+            f"{rel}: invalid resource pack filename {filename!r}",
+        )
+        check(side in VALID_SIDES, f"{rel}: invalid side {side!r}")
+        check(bool(project_id) and bool(pinned_version), f"{rel}: must pin update.modrinth mod-id and version")
+        if project_id:
+            check(project_id not in seen_projects, f"{rel}: duplicate Modrinth project {project_id}")
+            seen_projects.add(project_id)
+
+        url = str(download.get("url", ""))
+        parsed = urlparse(url)
+        parts = [unquote(part) for part in parsed.path.split("/") if part]
+        check(parsed.scheme == "https" and parsed.netloc == "cdn.modrinth.com", f"{rel}: download URL must be on cdn.modrinth.com")
+        check(
+            len(parts) == 5
+            and parts[:2] == ["data", project_id]
+            and parts[2] == "versions"
+            and parts[3] == pinned_version
+            and parts[4].lower().endswith(".zip")
+            and parts[4] == filename,
+            f"{rel}: download URL does not match its Modrinth project/version or resource pack filename",
+        )
+        check(str(download.get("hash-format", "")).lower() == "sha512", f"{rel}: download hash-format should be sha512")
+        check(bool(re.fullmatch(r"[0-9a-f]{128}", str(download.get("hash", "")))), f"{rel}: download sha512 hash is invalid")
+
     for project_id, (name, expected_side) in EXPECTED_MODS.items():
         data = next((load_toml(path) for path in meta_paths if load_toml(path).get("update", {}).get("modrinth", {}).get("mod-id") == project_id), None)
         if data is None:
             errors.append(f"required mod missing: {name} ({project_id})")
+            continue
+        check(data.get("side") == expected_side, f"{data.get('name', name)}: expected side={expected_side}, got {data.get('side')!r}")
+
+    loaded_resourcepacks = load_resourcepacks(root)
+    for project_id, (name, expected_side) in EXPECTED_RESOURCEPACKS.items():
+        data = loaded_resourcepacks.get(project_id)
+        if data is None:
+            errors.append(f"required resource pack missing: {name} ({project_id})")
             continue
         check(data.get("side") == expected_side, f"{data.get('name', name)}: expected side={expected_side}, got {data.get('side')!r}")
 
@@ -241,12 +339,14 @@ def validate_mrpack(mrpack_path: Path, root: Path, side: str = "both") -> list[s
         return [f".mrpack not found: {mrpack_path}"]
 
     pack = load_toml(root / "pack.toml")
-    mods = load_mods(root)
-    expected_mods = {
-        project_id: mod
-        for project_id, mod in mods.items()
-        if side == "both" or mod.get("side") in {"both", side}
-    }
+    expected_files: dict[str, dict[str, Any]] = {}
+    for folder, entries in (
+        ("mods", load_mods(root)),
+        ("resourcepacks", load_resourcepacks(root)),
+    ):
+        for mod in entries.values():
+            if _selected_for_side(str(mod.get("side", "")), side):
+                expected_files[f"{folder}/{mod['filename']}"] = mod
     scope = "mrpack" if side == "both" else f"{side} mrpack"
     try:
         with zipfile.ZipFile(mrpack_path) as archive:
@@ -280,14 +380,12 @@ def validate_mrpack(mrpack_path: Path, root: Path, side: str = "both") -> list[s
     by_path = {entry.get("path"): entry for entry in files if isinstance(entry, dict)}
     check(len(by_path) == len(files), f"{scope} contains duplicate or invalid file entries")
     check(
-        len(files) == len(expected_mods),
-        f"{scope} has {len(files)} external files, expected {len(expected_mods)} mods for side={side}",
+        len(files) == len(expected_files),
+        f"{scope} has {len(files)} external files, expected {len(expected_files)} for side={side}",
     )
 
-    expected_paths: set[str] = set()
-    for project_id, mod in expected_mods.items():
-        rel = f"mods/{mod['filename']}"
-        expected_paths.add(rel)
+    expected_paths = set(expected_files)
+    for rel, mod in expected_files.items():
         entry = by_path.get(rel)
         if entry is None:
             errors.append(f"{scope} missing {rel}")
@@ -322,12 +420,14 @@ def validate_curseforge_zip(zip_path: Path, root: Path, side: str) -> list[str]:
         return [f"{side} zip not found: {zip_path}"]
 
     pack = load_toml(root / "pack.toml")
-    mods = load_mods(root)
-    expected_mods = {
-        f"overrides/mods/{mod['filename']}": mod
-        for mod in mods.values()
-        if mod.get("side") in {"both", side}
-    }
+    expected_entries: dict[str, dict[str, Any]] = {}
+    for folder, entries in (
+        ("mods", load_mods(root)),
+        ("resourcepacks", load_resourcepacks(root)),
+    ):
+        for mod in entries.values():
+            if mod.get("side") in {"both", side}:
+                expected_entries[f"overrides/{folder}/{mod['filename']}"] = mod
     expected_manifest = {
         "author": str(pack.get("author", "")),
         "files": [],
@@ -366,7 +466,7 @@ def validate_curseforge_zip(zip_path: Path, root: Path, side: str) -> list[str]:
             manifest = json.loads(archive.read("manifest.json").decode("utf-8"))
             modlist_html = archive.read("modlist.html").decode("utf-8")
             actual_hashes: dict[str, str] = {}
-            for path in expected_mods:
+            for path in expected_entries:
                 if path not in file_members:
                     continue
                 h = hashlib.sha512()
@@ -379,13 +479,13 @@ def validate_curseforge_zip(zip_path: Path, root: Path, side: str) -> list[str]:
 
     check(manifest == expected_manifest, f"{side} zip: manifest.json mismatch: {manifest!r}")
 
-    expected_files = required_members | set(expected_mods)
+    expected_files = required_members | set(expected_entries)
     missing = sorted(expected_files - file_members)
     unexpected = sorted(file_members - expected_files)
     check(not missing, f"{side} zip is missing bundles: {missing}")
     check(not unexpected, f"{side} zip contains unexpected embedded files (check .packwizignore / overrides): {unexpected}")
 
-    for path, mod in expected_mods.items():
+    for path, mod in expected_entries.items():
         if path in actual_hashes:
             check(
                 actual_hashes[path] == mod["download"]["hash"],
@@ -399,10 +499,10 @@ def validate_curseforge_zip(zip_path: Path, root: Path, side: str) -> list[str]:
     except Exception as exc:  # HTMLParser can raise on malformed HTML
         errors.append(f"cannot read {side} zip modlist.html: {exc}")
     else:
-        expected_names = sorted(str(mod["name"]) for mod in expected_mods.values())
+        expected_names = sorted(str(mod["name"]) for mod in expected_entries.values())
         check(
             sorted(parser.items) == expected_names,
-            f"{side} zip modlist.html names do not match the expected side-filtered mods",
+            f"{side} zip modlist.html names do not match the expected side-filtered mods and resource packs",
         )
     return errors
 
@@ -440,7 +540,12 @@ def main() -> int:
 
     pack = load_toml(root / "pack.toml")
     mods = load_mods(root)
-    print(f"OK: {pack['name']} {pack['version']} - Minecraft {pack['versions']['minecraft']}, NeoForge {pack['versions']['neoforge']}, {len(mods)} Modrinth mods pinned")
+    resourcepacks = load_resourcepacks(root)
+    print(
+        f"OK: {pack['name']} {pack['version']} - Minecraft {pack['versions']['minecraft']}, "
+        f"NeoForge {pack['versions']['neoforge']}, {len(mods)} Modrinth mods and "
+        f"{len(resourcepacks)} resource packs pinned"
+    )
     if args.mrpack:
         print(f"OK: {args.mrpack} - manifest, hashes and client/server environments verified")
     if args.client_mrpack:

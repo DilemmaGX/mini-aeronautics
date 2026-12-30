@@ -14,6 +14,16 @@
     "version": "2.4.0",
     "version_number": "1.21.1+2.4.0-release"
   },
+  "9dxmi65z": {
+    "project_id": "qpPoAL6m",
+    "version": "1.0.23",
+    "version_number": "neoforge-1.21.1-1.0.23"
+  },
+  "BGe4KMlE": {
+    "project_id": "onSQdWhM",
+    "version": "6.6.3",
+    "version_number": "neoforge-1.21.1-6.6.3"
+  },
   "DDUrRVCA": {
     "project_id": "gvQqBUqZ",
     "version": "0.15.4",
@@ -58,6 +68,11 @@
     "project_id": "nmoqTijg",
     "version": "1.5.56.2569",
     "version_number": "1.21.1-1.5.56.2569"
+  },
+  "RShcBQz5": {
+    "project_id": "ZcR9weSm",
+    "version": "9.11",
+    "version_number": "9.11+1.21.1-neoforge"
   },
   "SUeOFygw": {
     "project_id": "JkxWVYwU",
@@ -183,6 +198,21 @@
     "project_id": "AANobbMI",
     "version": "0.8.13",
     "version_number": "mc1.21.1-0.8.13-neoforge"
+  },
+  "v0NdfFtE": {
+    "project_id": "ordsPcFz",
+    "version": "5.14.0",
+    "version_number": "5.14.0"
+  },
+  "vjuNnHLv": {
+    "project_id": "O7RBXm3n",
+    "version": "2.2.5",
+    "version_number": "neoforge-1.21.1-2.2.5"
+  },
+  "vsNqPvxY": {
+    "project_id": "RLzHAoZe",
+    "version": "1.8.10",
+    "version_number": "1.8.10"
   },
   "x7kQWVju": {
     "project_id": "uXXizFIs",

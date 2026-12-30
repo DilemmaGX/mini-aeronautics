@@ -198,3 +198,33 @@ en = "No Chat Reports"
 project_id = "Vebnzrzj"
 purpose = "管理"
 en = "LuckPerms"
+
+[[mod]]
+project_id = "ordsPcFz"
+purpose = "前置"
+en = "Kotlin for Forge"
+
+[[mod]]
+project_id = "RLzHAoZe"
+purpose = "功能"
+en = "Resourcify"
+
+[[mod]]
+project_id = "ZcR9weSm"
+purpose = "界面"
+en = "Dynamic Crosshair"
+
+[[mod]]
+project_id = "O7RBXm3n"
+purpose = "界面"
+en = "Inventory Profiles Next"
+
+[[mod]]
+project_id = "onSQdWhM"
+purpose = "前置"
+en = "libIPN"
+
+[[mod]]
+project_id = "qpPoAL6m"
+purpose = "功能"
+en = "Trade Cycling"

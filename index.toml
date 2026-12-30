@@ -56,6 +56,11 @@ hash = "282091cedb8a04dd211fb80ee16b29b9aa96373b9fc935291aa7f02e78c13794"
 metafile = true
 
 [[files]]
+file = "mods/dynamiccrosshair.pw.toml"
+hash = "41ddb2dfcf6b2d87bd52d0fb8dc9c8c3a7e3e83f9f1cbf9c495ab195333dfbd9"
+metafile = true
+
+[[files]]
 file = "mods/entityculling.pw.toml"
 hash = "4bb13cf25c8947c29fd1e427162ed9eff3e7edd393907c5446ec778d7db9d2c5"
 metafile = true
@@ -73,6 +78,11 @@ metafile = true
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "2fca2388cd860588decef038f4db8a2b67683777eef43a2cdc82e886cbd354f1"
+metafile = true
+
+[[files]]
+file = "mods/inventory-profiles-next.pw.toml"
+hash = "ab503e89461dff879ee793253e173625b6ab868f570a371323ef725e567cf5ea"
 metafile = true
 
 [[files]]
@@ -106,8 +116,18 @@ hash = "5de4d93c3ec1703150b09291b7f6c12591b2b4e6e5f1289bff43fff9a4733a50"
 metafile = true
 
 [[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "2951642231acc20c46a1d3e0f06f478b474be1f537d392c33e18b7416a93f9ee"
+metafile = true
+
+[[files]]
 file = "mods/krypton-fnp.pw.toml"
 hash = "f0846a48a7b149a875b322ddd1ea51e1b2c9eaab0282766287dbc803dd9b5b3b"
+metafile = true
+
+[[files]]
+file = "mods/libipn.pw.toml"
+hash = "0d2a00252d64ed7d2d9b19994f7accb780304be61f3903d36e810714b414c6cb"
 metafile = true
 
 [[files]]
@@ -156,6 +176,11 @@ hash = "34681db28827d4de10476b444f161044c73e25459416d33bd3bc00f35cd06f24"
 metafile = true
 
 [[files]]
+file = "mods/resourcify.pw.toml"
+hash = "775126386f735027cf806b72bbba3a09012845df866188ec26e426aab77b66ac"
+metafile = true
+
+[[files]]
 file = "mods/sable.pw.toml"
 hash = "4248d798c0b5740670462f87cff808567cf93af4b4d5da3c81673eb4d907fd0f"
 metafile = true
@@ -186,6 +211,11 @@ hash = "2d095302645648855d5a7ba8a27a8e2413132eb603cec7e1d15b5ff9355bd4ff"
 metafile = true
 
 [[files]]
+file = "mods/trade-cycling.pw.toml"
+hash = "b2dcebb6846f2835104715e6baf93a54fb6e606f2731b2fbfa35c3dd22c01874"
+metafile = true
+
+[[files]]
 file = "mods/xaeros-minimap.pw.toml"
 hash = "2a719d74c7ceb2d6ce545d50620db0d7deb6b36aedf7219153b6eb8c48e49f64"
 metafile = true
@@ -193,4 +223,9 @@ metafile = true
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
 hash = "99104a72add702fd18edd70da4646178e36932631fff67be81e0800e731f58e8"
+metafile = true
+
+[[files]]
+file = "resourcepacks/translations-for-sodium.pw.toml"
+hash = "11e40f36934c5d644a679291e5925a4873e107f7f333a32da0277a79275bcf69"
 metafile = true

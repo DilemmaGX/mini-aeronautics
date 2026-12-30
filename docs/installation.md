@@ -2,20 +2,20 @@
 
 **环境要求：** Minecraft 1.21.1、NeoForge 21.1.269、Java 21。
 
-下文命令中的 `OWNER/REPO` 为 GitHub 仓库路径占位符，仓库托管后需替换为实际值。`pack.toml` 必须可通过 `raw.githubusercontent.com` 公开访问，packwiz-installer 才能自动同步。
+下文命令使用当前仓库路径 `DilemmaGX/mini-aeronautics`；Fork 后请替换为自己的路径。`pack.toml` 必须可通过 `raw.githubusercontent.com` 公开访问，packwiz-installer 才能自动同步。
 
 ## 客户端
 
 ### 方式一：packwiz-installer 自动同步
 
-适用于 Prism Launcher 或 MultiMC。每次启动前读取 `main` 分支的 [pack.toml](../pack.toml)，安装 `client` 与 `both` 模组（共 35 个），跳过服务端专属模组。
+适用于 Prism Launcher 或 MultiMC。每次启动前读取 `main` 分支的 [pack.toml](../pack.toml)，安装 `client` 与 `both` 模组（共 41 个）及 `resourcepacks/` 下的 1 个客户端资源包，跳过服务端专属模组。
 
 1. 新建 Minecraft `1.21.1`、NeoForge `21.1.269` 实例。
 2. 从 [packwiz-installer-bootstrap v0.0.3](https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar) 下载 bootstrapper，放入实例游戏目录（与 `options.txt` 同级；不同启动器下为 `minecraft` 或 `.minecraft`）。
 3. 在启动器的 **设置 → 自定义命令（Settings → Custom commands）** 中启用 **Custom Commands**，在 **启动前命令（Pre-launch command）** 中填写：
 
    ```text
-   "$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/OWNER/REPO/main/pack.toml
+   "$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/DilemmaGX/mini-aeronautics/main/pack.toml
    ```
 
 4. 启动实例。安装结果跟随 `main` 分支的当前元数据。
@@ -27,6 +27,12 @@
 ### 方式三：使用 `client.zip`
 
 `client.zip` 是内嵌模组文件的 CurseForge 格式压缩包。先创建 Minecraft `1.21.1` + NeoForge `21.1.269` 客户端实例，再将其中的 `overrides/` 内容合并到实例游戏目录。该压缩包不包含启动器、NeoForge 安装器、配置或世界数据。
+
+### 启用资源包与本地化
+
+客户端包含 Translations for Sodium 资源包，安装位置为 `resourcepacks/SodiumTranslations.zip`。packwiz 与整合包导出不会替你勾选资源包，请在游戏 **选项 → 资源包** 中启用；若使用带资源包管理的启动器，也可以在该启动器内启用。未启用时不影响启动，Sodium 界面仍显示英文。
+
+Resourcify 1.8.10 及其前置 Kotlin for Forge 5.14.0 只安装在客户端，用于在游戏内管理资源包；服务端不需要二者。
 
 ### 启用光影
 
@@ -53,16 +59,16 @@ CustomSkinLoader 与 3D Skin Layers 同时启用时的兼容性说明见 [INCLUD
 将 [packwiz-installer-bootstrap v0.0.3](https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar) 放在服务端根目录，在每次启动前执行：
 
 ```bash
-java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/OWNER/REPO/main/pack.toml
+java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/DilemmaGX/mini-aeronautics/main/pack.toml
 ```
 
-`-g` 关闭图形界面；`-s server` 仅安装 `server` 与 `both` 模组（共 24 个）。
+`-g` 关闭图形界面；`-s server` 仅安装 `server` 与 `both` 模组（共 25 个）。
 
 ### 使用 `server.zip` 或 `server.mrpack`
 
 从 Release 下载 `mini-aeronautics-<版本>-server.zip`，解压后将 `overrides/` 内容合并到服务端根目录。压缩包已按服务端安装侧筛选，不包含仅客户端模组。该方式为固定版本快照，更新版本时需重新下载并覆盖。
 
-如服务端部署工具支持导入 `.mrpack`，也可使用 `mini-aeronautics-<版本>-server.mrpack`。该文件只包含 24 个服务端与双端条目及对应环境标记，不内嵌模组 JAR。
+如服务端部署工具支持导入 `.mrpack`，也可使用 `mini-aeronautics-<版本>-server.mrpack`。该文件只包含 25 个服务端与双端条目及对应环境标记，不内嵌模组 JAR。
 
 ### 安装 NeoForge 服务端
 
@@ -92,20 +98,25 @@ java -jar neoforge-21.1.269-installer.jar --installServer
 
 | 文件 | 内部结构 | 适用范围 |
 | --- | --- | --- |
-| `mini-aeronautics-<版本>-client.zip` | `manifest.json`、`modlist.html`、`overrides/mods/*.jar` | 支持 CurseForge 整合包格式的工具或手动安装 35 个客户端模组 |
-| `mini-aeronautics-<版本>-server.zip` | `manifest.json`、`modlist.html`、`overrides/mods/*.jar` | 手动安装 24 个服务端模组 |
-| `mini-aeronautics-<版本>-client.mrpack` | `modrinth.index.json`（35 条）；模组从 Modrinth 下载，不内嵌 | 支持 Modrinth 格式的启动器、GitHub Release 附件 |
-| `mini-aeronautics-<版本>-server.mrpack` | `modrinth.index.json`（24 条）；模组从 Modrinth 下载，不内嵌 | 支持按侧安装 `.mrpack` 的服务端部署工具、GitHub Release 附件 |
-| `mini-aeronautics-<版本>.mrpack` | `modrinth.index.json`（39 条）；带客户端／服务端环境标记，不内嵌 | 自动化上传到 Modrinth 的通用包 |
+| `mini-aeronautics-<版本>-client.zip` | `manifest.json`、`modlist.html`、`overrides/mods/*.jar`、`overrides/resourcepacks/SodiumTranslations.zip` | 支持 CurseForge 整合包格式的工具或手动安装 41 个客户端模组与 1 个资源包 |
+| `mini-aeronautics-<版本>-server.zip` | `manifest.json`、`modlist.html`、`overrides/mods/*.jar` | 手动安装 25 个服务端模组 |
+| `mini-aeronautics-<版本>-client.mrpack` | `modrinth.index.json`（42 条，含 1 个资源包）；从 Modrinth 下载，不内嵌 | 支持 Modrinth 格式的启动器、GitHub Release 附件 |
+| `mini-aeronautics-<版本>-server.mrpack` | `modrinth.index.json`（25 条）；模组从 Modrinth 下载，不内嵌 | 支持按侧安装 `.mrpack` 的服务端部署工具、GitHub Release 附件 |
+| `mini-aeronautics-<版本>.mrpack` | `modrinth.index.json`（46 条，含 1 个资源包）；带客户端／服务端环境标记，不内嵌 | 自动化上传到 Modrinth 的通用包 |
 
-两个 zip 的 `files` 字段为空，模组文件放在 `overrides/mods/`。原因：本包所有模组均来自 Modrinth，而 `packwiz curseforge export` 会将 Modrinth 文件直接写入 overrides，而不是转换为 CurseForge 项目引用。两个 zip 均不包含 NeoForge 安装器。
+两个 zip 的 `files` 字段为空，模组文件放在 `overrides/mods/`；客户端 zip 另将资源包放在 `overrides/resourcepacks/`，服务端 zip 不含资源包。原因：本包所有模组与资源包均来自 Modrinth，而 `packwiz curseforge export` 会将 Modrinth 文件直接写入 overrides，而不是转换为 CurseForge 项目引用。两个 zip 均不包含 NeoForge 安装器。
 
 ## 启动检查
 
-`0.1.1` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成重装与启动，服务端模组加载、LuckPerms 5.4.150 初始化与离线验证模式均已确认。完整客户端、图形渲染、语音与下列游戏流程尚未逐项验证；首次发布或更换模组版本后，按此清单补全：
+`0.1.1` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成重装与启动，服务端模组加载、LuckPerms 5.4.150 初始化与离线验证模式均已确认。`0.2.0` 已通过本地静态构建校验，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth；该版本尚未进行服务端运行时测试。完整客户端、图形渲染、语音与下列游戏流程尚未逐项验证；首次发布或更换模组版本后，按此清单补全：
 
 - [ ] 使用 packwiz-installer、`client.mrpack` 或 Modrinth 通用 `.mrpack` 新建客户端实例，进入并退出世界。
 - [ ] 使用 `server.zip`、`server.mrpack` 或 packwiz-installer 完成服务端安装并启动，客户端可连接；确认服务端 `mods/` 中不存在 Sodium、Iris 等仅客户端模组。
+- [ ] 在客户端“选项 → 资源包”中启用 Translations for Sodium，确认 Sodium 设置界面出现中文翻译且无资源包格式警告；确认 `resourcepacks/SodiumTranslations.zip` 已安装。
+- [ ] 确认 Resourcify 1.8.10 在客户端正常加载且日志无缺失前置错误，并确认服务端不包含 Resourcify 与 Kotlin for Forge。
+- [ ] 确认 Dynamic Crosshair 9.11、Inventory Profiles Next 2.2.5、libIPN 6.6.3 与 Kotlin for Forge 5.14.0 仅在客户端加载，日志无缺失前置错误，且服务端不包含这些模组。进入世界检查准星在空手、方块与实体目标间切换是否正常，并重点确认与 ImmediatelyFast 共存时 HUD 与准星渲染无异常。
+- [ ] 在客户端打开背包与 Inventory Profiles Next 配置界面，验证物品整理、自动补货与配置切换按预期工作；若需要游戏内编辑 Dynamic Crosshair 配置，另行安装兼容 1.21.1 的 YACL。
+- [ ] 在服务端与客户端均安装 Trade Cycling 1.0.23 后连接服务器，对尚未交易过的村民使用交易界面的刷新按钮或默认 C 键，确认交易可刷新且连接无模组不一致警告。
 - [ ] 建造并驾驶一架 Create Aeronautics 载具，确认 Sable 子世界与移动结构正常。
 - [ ] 完成一次 Farmer's Delight 的种植、收获与烹饪流程。
 - [ ] 放置精密背包并完成物品存入、取出与升级安装，确认 Sophisticated Core 被双端正常加载。
@@ -120,4 +131,4 @@ java -jar neoforge-21.1.269-installer.jar --installServer
 
 ## 许可证
 
-本仓库原创内容按 [BSD-3-Clause](../LICENSE.md) 授权，第三方模组仍适用各自许可证。各模组的 Modrinth 许可证声明与再分发提示见 [第三方模组许可证说明](../THIRD-PARTY-NOTICES.md)。`.mrpack` 不分发模组 JAR；带 JAR 的 `client.zip` 与 `server.zip` 不改变第三方模组的授权状态。
+本仓库原创内容按 [BSD-3-Clause](../LICENSE.md) 授权，第三方模组与资源包仍适用各自许可证。各项目的 Modrinth 许可证声明与再分发提示见 [第三方模组许可证说明](../THIRD-PARTY-NOTICES.md)。`.mrpack` 不分发模组 JAR 或资源包 ZIP；带文件的 `client.zip` 与 `server.zip` 不改变第三方项目的授权状态；客户端 zip 中的 Translations for Sodium 资源包采用 CC0-1.0。

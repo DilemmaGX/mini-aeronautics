@@ -15,7 +15,7 @@ from pathlib import Path
 from pack_names import NamingError, apply_names
 from validate_pack import (
     digest,
-    load_mods,
+    load_external_files,
     validate_curseforge_zip,
     validate_mrpack,
     validate_pack,
@@ -36,8 +36,8 @@ def write_side_mrpack(source: Path, target: Path, root: Path, side: str) -> None
     if side not in {"client", "server"}:
         raise ValueError(f"unknown Modrinth .mrpack side: {side!r}")
     expected_paths = {
-        f"mods/{mod['filename']}"
-        for mod in load_mods(root).values()
+        path
+        for path, mod in load_external_files(root).items()
         if mod.get("side") in {"both", side}
     }
     with zipfile.ZipFile(source) as archive:

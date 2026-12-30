@@ -1,10 +1,10 @@
 # 包含的模组
 
-> **mini-aeronautics 0.1.1** · Minecraft 1.21.1 · NeoForge 21.1.269
+> **mini-aeronautics 0.2.0** · Minecraft 1.21.1 · NeoForge 21.1.269
 
-本表列出当前版本锁定的 **39** 个模组，按主要用途分组。名称链接到 Modrinth 项目页，作者链接到对应的 Modrinth 用户页（RCIF 作者链接到 GitHub）；完整版本号、下载地址与哈希见 [`mods/`](mods/) 下的 `.pw.toml` 文件。
+本表列出当前版本锁定的 **45** 个模组和 **1** 个资源包，按主要用途分组。名称链接到 Modrinth 项目页，作者链接到对应的 Modrinth 用户页（RCIF 作者链接到 GitHub）；完整版本号、下载地址与哈希见 [`mods/`](mods/) 与 [`resourcepacks/`](resourcepacks/) 下的 `.pw.toml` 文件。
 
-**安装侧：**“双端”进入客户端与服务端包，“仅客户端”只进入客户端包，“仅服务端”只进入服务端包。当前为双端 **20**、仅客户端 **15**、仅服务端 **4**，客户端包共 **35** 个模组，服务端包共 **24** 个模组。导出后的 jar 文件名遵循 `[用途]英文名-版本.jar`，对应表见 [`scripts/mod_names.toml`](scripts/mod_names.toml)。
+**安装侧：**“双端”进入客户端与服务端包，“仅客户端”只进入客户端包，“仅服务端”只进入服务端包。当前为双端 **21**、仅客户端 **20**、仅服务端 **4**，客户端包共 **41** 个模组和 **1** 个资源包，服务端包共 **25** 个模组。导出后的 jar 文件名遵循 `[用途]英文名-版本.jar`，对应表见 [`scripts/mod_names.toml`](scripts/mod_names.toml)；资源包保留上游 ZIP 文件名。
 
 各模组在 Modrinth 上声明的许可证与再分发提示见 [第三方模组许可证说明](THIRD-PARTY-NOTICES.md)；项目原创内容的许可证为 [BSD-3-Clause](LICENSE.md)，不适用于第三方模组。
 
@@ -24,12 +24,20 @@
 | [Sophisticated Core](https://modrinth.com/mod/sophisticated-core) | [P3pp3rF1y](https://modrinth.com/user/P3pp3rF1y) | 1.5.56 | 双端 | Sophisticated 系列模组的共享功能库；本包中作为精密背包的必需前置，内置可选的 Create 兼容逻辑 |
 | [Architectury API](https://modrinth.com/mod/architectury-api) | [MaxNeedsSnacks](https://modrinth.com/user/MaxNeedsSnacks)、[Juuz](https://modrinth.com/user/Juuz) | 13.0.12 | 仅客户端 | 跨加载器 API；本包中作为 REI 的客户端前置 |
 | [Cloth Config API](https://modrinth.com/mod/cloth-config) | [shedaniel](https://modrinth.com/user/shedaniel) | 15.0.166 | 仅客户端 | 配置界面 API；REI 的必需前置，同时供 Dynamic FPS 等客户端模组使用 |
+| [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) | [thedarkcolour](https://modrinth.com/user/thedarkcolour) | 5.14.0 | 仅客户端 | Kotlin 运行时与语言库；本包中作为 Resourcify、Inventory Profiles Next 与 libIPN 的客户端前置，由 packwiz 随 Resourcify 自动锁定 |
+| [libIPN](https://modrinth.com/mod/libipn) | [blackd](https://modrinth.com/user/blackd) | 6.6.3 | 仅客户端 | Inventory Profiles Next 的客户端前置库；需要 Kotlin for Forge 加载器版本 `>=5.7`，现有 5.14.0 满足 |
 
 ## 存储与背包
 
 | 模组 | 作者 | 版本 | 安装侧 | 说明 |
 | --- | --- | --- | --- | --- |
 | [Sophisticated Backpacks](https://modrinth.com/mod/sophisticated-backpacks) | [P3pp3rF1y](https://modrinth.com/user/P3pp3rF1y) | 3.26.30 | 双端 | 添加可升级的存储背包与多种功能升级，支持物品快捷存取与背包放置 |
+
+## 交易辅助
+
+| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| --- | --- | --- | --- | --- |
+| [Trade Cycling](https://modrinth.com/mod/trade-cycling) | [henkelmax](https://modrinth.com/user/henkelmax) | 1.0.23 | 双端 | 通过交易界面的刷新按钮或默认 C 键重新生成尚未交易过的村民的交易；需要客户端与服务端同时安装 |
 
 ## 光影与渲染
 
@@ -92,13 +100,27 @@
 | [AppleSkin](https://modrinth.com/mod/appleskin) | [squeek502](https://modrinth.com/user/squeek502) | 3.0.9 | 双端 | 显示饥饿值、饱和度与食物恢复量；服务端安装后饱和度与消耗数据完整 |
 | [Detail Armor Bar Reconstructed](https://modrinth.com/mod/detail-armor-bar-reconstructed) | [Coredex](https://modrinth.com/user/Coredex) | 5.0.2 | 仅客户端 | 在盔甲栏 HUD 显示耐久、附魔保护等详细信息；Detail Armor Bar 的 NeoForge 维护分支 |
 | [Model Gap Fix](https://modrinth.com/mod/modelfix) | [MehVahdJukaar](https://modrinth.com/user/MehVahdJukaar) | 1.10 | 仅客户端 | 修复 MC-73186 引起的方块与物品模型缝隙 |
+| [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair) | [Crendgrim](https://modrinth.com/user/Crendgrim) | 9.11 | 仅客户端 | 根据当前指向的目标切换准星样式，并在没有可交互目标时隐藏准星；NeoForge JAR 内已包含运行库与 API |
+| [Inventory Profiles Next](https://modrinth.com/mod/inventory-profiles-next) | [blackd](https://modrinth.com/user/blackd) | 2.2.5 | 仅客户端 | 提供物品栏整理、自动补货与按条件切换库存配置等客户端功能；需要 libIPN 6.6.3 与 Kotlin for Forge 5.14.0 |
 | [Xaero's Minimap](https://modrinth.com/mod/xaeros-minimap) | [thexaero](https://modrinth.com/user/thexaero) | 26.6.0 | 双端 | 方块风格小地图，显示周围实体、路径点与洞穴模式；与 World Map 联用时共享地图纹理 |
 | [Xaero's World Map](https://modrinth.com/mod/xaeros-world-map) | [thexaero](https://modrinth.com/user/thexaero) | 1.47.0 | 双端 | 全屏自动绘制世界地图，支持缩放、路径点与 Xaero's Minimap 联动；默认按 M 打开 |
 | [3D Skin Layers](https://modrinth.com/mod/3dskinlayers) | [tr7zw](https://modrinth.com/user/tr7zw) | 1.12.0 | 仅客户端 | 以立体层渲染玩家皮肤外层 |
 | [CustomSkinLoader](https://modrinth.com/mod/customskinloader) | [xfl03](https://modrinth.com/user/xfl03)、[ZekerZhayard](https://modrinth.com/user/zekerzhayard) | 15.2-Universal | 仅客户端 | 从在线皮肤 API 或本地文件加载皮肤、披风与鞘翅纹理；Universal 引导 JAR，运行时加载内置的 Common 15.2 |
 
+## 资源包与本地化
+
+| 项目 | 类型 | 作者 | 版本 | 安装侧 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| [Resourcify](https://modrinth.com/mod/resourcify) | 模组 | [DeDiamondPro](https://modrinth.com/user/DeDiamondPro) | 1.8.10 | 仅客户端 | 游戏内浏览、下载并应用资源包，支持通过 Modrinth 管理资源包；依赖 Kotlin for Forge 5.14.0 |
+| [Translations for Sodium](https://modrinth.com/resourcepack/translations-for-sodium) | 资源包 | [robotkoer](https://modrinth.com/user/robotkoer)、[FlashyReese](https://modrinth.com/user/FlashyReese) | 9.6.0 | 仅客户端 | Sodium 界面与设置的简体中文翻译；安装为 `resourcepacks/SodiumTranslations.zip`，不会被自动启用，需在游戏内手动选择 |
+
 ## 版本与兼容性说明
 
+- **Resourcify 1.8.10 与 Kotlin for Forge 5.14.0。** Resourcify 的 Modrinth 元数据将其标记为仅客户端，并将 Kotlin for Forge 列为必需前置；packwiz 已随 Resourcify 自动锁定该前置。两者只进入客户端包，服务端无需安装。
+- **Dynamic Crosshair 9.11、Inventory Profiles Next 2.2.5 与 libIPN 6.6.3。** 三者均为仅客户端模组。Dynamic Crosshair 的 NeoForge JAR 自带 `dynamiccrosshair-api` 与 `libbamboo`，其 `neoforge.mods.toml` 没有必需依赖，因此不安装 Fabric API 或 Connector；Modrinth 上该 NeoForge 版本列出的 Fabric API 依赖属于跨加载器元数据，不适用于纯 NeoForge 环境。项目说明提示 Dynamic Crosshair 可能与 ImmediatelyFast 出现问题，本包已包含 ImmediatelyFast 1.6.16，需在客户端实机检查准星与 HUD 渲染。依赖 YetAnotherConfigLib 的游戏内配置界面未安装，Cloth Config 不能替代；不安装 YACL 不影响模组本体加载。
+- **Inventory Profiles Next 2.2.5 的前置。** JAR 元数据要求 libIPN `[6.6.3,6.7)` 与 Kotlin for Forge 加载器 `>=5.7`；本包固定 libIPN 6.6.3 与 Kotlin for Forge 5.14.0，均满足要求。Fabric 侧 2.2.6 不是 NeoForge 构建，因此当前锁定 NeoForge 2.2.5。Inventory Profiles Next、libIPN 与 Kotlin for Forge 只进入客户端包。
+- **Trade Cycling 1.0.23。** 项目元数据与 JAR 均要求客户端和服务端同时安装，本包按双端配置；它没有必需前置，Modrinth 上列出的 Visible Traders 是可选联动，未包含。不要只更新一侧，否则连接时会出现模组缺失或版本不一致。默认刷新快捷键为 C，可在游戏内按键设置中修改。
+- **Translations for Sodium 9.6.0 是资源包而非模组。** 它依赖 Sodium（已在包内），项目环境标记为仅客户端。packwiz 将其安装到 `resourcepacks/SodiumTranslations.zip`，但不会修改 `options.txt` 或自动启用它；请在游戏内“选项 → 资源包”中启用。未启用时不影响游戏启动与其他模组，Sodium 界面仍为英文。
 - **Create Aeronautics 1.3.3** 的发布物已包含 Aeronautics、Offroad 与 Simulated；依赖 Create 6.0.10 与 Sable 2.0.x。
 - **渲染栈由多个相互约束的版本组成。** Create Aeronautics 1.3.3 要求 Sable 2.0.x。Sable 2.0.7 要求 Sodium `>=0.8.14-beta.3`，而 Iris 1.8.14-beta.1 依赖 Sodium 0.8.13，因此当前锁定 Sable 2.0.6 与 Sodium 0.8.13。Iris Veil Compat 0.4.0-alpha 的说明列出的组合为 Sodium 0.8.13、Sable 2.0.6、Iris 1.8.14-beta.1、Flywheel 1.0.6 与 Iris & Oculus Flywheel Compat 2.4.0。更新上述模组时需作为一组评估。
 - **Create × Farmer's Delight 联动未包含。** 当前仅有 Farmer's Delight 本体，未包含 Create: Central Kitchen、Create: Dragons Plus 或其他 Create × Farmer's Delight 联动模组。
@@ -112,7 +134,7 @@
 - **CustomSkinLoader 15.2-Universal 与 3D Skin Layers。** CustomSkinLoader 的 Universal JAR 是适用于 Forge、NeoForge、Fabric 与 Quilt 的通用引导包，运行时加载内置的 `CustomSkinLoader-Common.jar`；其 NeoForge 元数据版本为 15.2，要求 NeoForge `>=20.5`、Minecraft `>=1.20.5`。3D Skin Layers 的兼容表将 CustomSkinLoader 标为部分支持，并指向兼容桥接模组 [SkinLayers3D-CustomSkinLoader-Bridge](https://modrinth.com/mod/skinlayers3d-customskinloader-bridge)；该桥接模组目前只提供 Minecraft 1.21.4 与 1.21.5 构建，项目说明称相关冲突自 1.21.4 起出现，1.21.1 没有对应构建，因此本包不包含该桥接模组。两者在 1.21.1 上同时启用时的渲染表现尚未经过运行时验证，需按安装检查清单确认。
 - **不包含光影包。** 客户端仅包含 Sodium、Iris 及两个兼容模组；光影包需另行放入实例的 `shaderpacks/` 目录。
 
-版本与依赖信息取自 Modrinth 项目元数据（整理日期 2026-12-30）。元数据与导出包已通过静态校验；`0.1.1` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端成功启动，LuckPerms 5.4.150 权限处理器加载正常，离线验证模式生效。完整客户端、渲染、语音与游戏流程仍待按 [安装与启动检查](docs/installation.md#启动检查) 验证。
+版本与依赖信息取自 Modrinth 项目元数据（整理日期 2026-12-30）。`0.2.0` 的元数据与导出包已通过本地静态校验，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth；该版本尚未进行服务端运行时测试。上一版 `0.1.1` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端成功启动，LuckPerms 5.4.150 权限处理器加载正常，离线验证模式生效。完整客户端、渲染、语音与游戏流程仍待按 [安装与启动检查](docs/installation.md#启动检查) 验证。
 
 ---
 
