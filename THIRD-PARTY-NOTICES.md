@@ -1,6 +1,6 @@
 # 第三方模组许可证说明
 
-本文件说明 mini-aeronautics 整合包中 45 个第三方模组和 1 个第三方资源包在 Modrinth 上声明的许可证。数据采集自 Modrinth API（2026-12-30）；许可证可能由原作者更新，升级项目或准备再分发前应以各项目页面为准。
+本文件说明 mini-aeronautics 整合包中 51 个第三方模组和 1 个第三方资源包在 Modrinth 上声明的许可证。数据采集自 Modrinth API（2026-12-30）；许可证可能由原作者更新，升级项目或准备再分发前应以各项目页面为准。
 
 ## 适用范围
 
@@ -9,12 +9,12 @@
 - `.mrpack` 只包含 Modrinth CDN 下载地址、哈希与必要的覆盖文件，不分发第三方模组 JAR 或资源包 ZIP；整合包构建出的 `client.zip` / `server.zip` 会原样打包第三方模组 JAR，其中 `client.zip` 另含 `Translations for Sodium` 资源包 ZIP。公开分发这些 ZIP 时，各项目的许可证与再分发条款继续适用。
 - 下表的“All-Rights-Reserved”与 `LicenseRef-*` 项目并非 OSI 认可的开源许可证。`LicenseRef-*` 为 Modrinth 上的自定义许可标识，具体条款以对应项目页面与 JAR 内附带文本为准。
 
-## 许可证分布（45 个模组）
+## 许可证分布（51 个模组）
 
 | 许可证标识 | 模组数量 |
 | --- | ---: |
-| `MIT` | 10 |
-| `LGPL-3.0-only` | 11 |
+| `MIT` | 15 |
+| `LGPL-3.0-only` | 12 |
 | `LGPL-2.1-only` | 1 |
 | `AGPL-3.0-or-later` | 2 |
 | `LicenseRef-All-Rights-Reserved` | 7 |
@@ -49,6 +49,12 @@
 | Create Aeronautics | [oWaK0Q19](https://modrinth.com/project/oWaK0Q19) | `LicenseRef-Simulated-Project-License`（自定义条款） |
 | Farmer's Delight | [R2OftAxM](https://modrinth.com/project/R2OftAxM) | `MIT` — MIT License |
 
+## 玩法辅助
+
+| 模组 | Modrinth 项目 | 许可证 |
+| --- | --- | --- |
+| Liteminer | [VTnHoofC](https://modrinth.com/project/VTnHoofC) | `MIT` — MIT License |
+
 ## 前置库
 
 | 模组 | Modrinth 项目 | 许可证 |
@@ -59,6 +65,8 @@
 | Cloth Config API | [9s6osm5g](https://modrinth.com/project/9s6osm5g) | `LGPL-3.0-only` — GNU Lesser General Public License v3.0 only |
 | Kotlin for Forge | [ordsPcFz](https://modrinth.com/project/ordsPcFz) | `LGPL-2.1-only` — GNU Lesser General Public License v2.1 only |
 | libIPN | [onSQdWhM](https://modrinth.com/project/onSQdWhM) | `AGPL-3.0-or-later` — GNU Affero General Public License v3.0 or later |
+| Amber | [vjGZJDu5](https://modrinth.com/project/vjGZJDu5) | `MIT` — MIT License |
+| Konfig | [pp7kIrlM](https://modrinth.com/project/pp7kIrlM) | `MIT` — MIT License |
 
 ## 存储与背包
 
@@ -80,6 +88,8 @@
 | Iris Shaders | [YL57xq9U](https://modrinth.com/project/YL57xq9U) | `LGPL-3.0-only` — GNU Lesser General Public License v3.0 only |
 | Iris Veil Compat | [owQyCHo4](https://modrinth.com/project/owQyCHo4) | `LGPL-3.0-only` — GNU Lesser General Public License v3.0 only |
 | Iris & Oculus Flywheel Compat | [ndHYMY2K](https://modrinth.com/project/ndHYMY2K) | `CC0-1.0` — Creative Commons Zero v1.0 Universal |
+| Sodium Extra | [PtjYWJkn](https://modrinth.com/project/PtjYWJkn) | `LGPL-3.0-only` — GNU Lesser General Public License v3.0 only |
+| Reese's Sodium Options | [Bh37bMuy](https://modrinth.com/project/Bh37bMuy) | `MIT` — MIT License |
 
 ## 客户端性能
 
@@ -130,6 +140,7 @@
 | Jade Sable Compat | [jCrJ4iGH](https://modrinth.com/project/jCrJ4iGH) | `MIT` — MIT License |
 | REI | [nfn13YXA](https://modrinth.com/project/nfn13YXA) | `MIT` — MIT License |
 | REI Create Integration Fix | [7wEDGkiK](https://modrinth.com/project/7wEDGkiK) | `GPL-3.0-or-later` — GNU General Public License v3.0 or later |
+| Advancements Reloaded | [tLuRLqpa](https://modrinth.com/project/tLuRLqpa) | `MIT` — MIT License |
 | AppleSkin | [EsAfCjCV](https://modrinth.com/project/EsAfCjCV) | `Unlicense` — The Unlicense |
 | Detail Armor Bar Reconstructed | [Si9Uim4y](https://modrinth.com/project/Si9Uim4y) | `MIT` — MIT License |
 | Model Gap Fix | [QdG47OkI](https://modrinth.com/project/QdG47OkI) | `GPL-3.0-only` — GNU General Public License v3.0 only |

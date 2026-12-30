@@ -8,7 +8,7 @@
 
 ### 方式一：packwiz-installer 自动同步
 
-适用于 Prism Launcher 或 MultiMC。每次启动前读取 `main` 分支的 [pack.toml](../pack.toml)，安装 `client` 与 `both` 模组（共 41 个）及 `resourcepacks/` 下的 1 个客户端资源包，跳过服务端专属模组。
+适用于 Prism Launcher 或 MultiMC。每次启动前读取 `main` 分支的 [pack.toml](../pack.toml)，安装 `client` 与 `both` 模组（共 47 个）及 `resourcepacks/` 下的 1 个客户端资源包，跳过服务端专属模组。
 
 1. 新建 Minecraft `1.21.1`、NeoForge `21.1.269` 实例。
 2. 从 [packwiz-installer-bootstrap v0.0.3](https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar) 下载 bootstrapper，放入实例游戏目录（与 `options.txt` 同级；不同启动器下为 `minecraft` 或 `.minecraft`）。
@@ -36,7 +36,7 @@ Resourcify 1.8.10 及其前置 Kotlin for Forge 5.14.0 只安装在客户端，�
 
 ### 启用光影
 
-客户端包含 Sodium、Iris Shaders、Iris Veil Compat 与 Iris & Oculus Flywheel Compat。将兼容 Iris 的光影包 zip 放入实例的 `shaderpacks/`，在游戏 **选项 → 视频设置 → 光影包** 中选择。仓库不分发光影包。
+客户端包含 Sodium、Sodium Extra、Reese's Sodium Options、Iris Shaders、Iris Veil Compat 与 Iris & Oculus Flywheel Compat。将兼容 Iris 的光影包 zip 放入实例的 `shaderpacks/`，在游戏 **选项 → 视频设置 → 光影包** 中选择。仓库不分发光影包。
 
 Create Aeronautics 使用 Veil 的着色器基础设施；Iris Veil Compat 为 alpha 版本，其版本说明见 [INCLUDED-MODS.md](../INCLUDED-MODS.md#版本与兼容性说明)。
 
@@ -62,13 +62,13 @@ CustomSkinLoader 与 3D Skin Layers 同时启用时的兼容性说明见 [INCLUD
 java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercontent.com/DilemmaGX/mini-aeronautics/main/pack.toml
 ```
 
-`-g` 关闭图形界面；`-s server` 仅安装 `server` 与 `both` 模组（共 25 个）。
+`-g` 关闭图形界面；`-s server` 仅安装 `server` 与 `both` 模组（共 28 个）。
 
 ### 使用 `server.zip` 或 `server.mrpack`
 
 从 Release 下载 `mini-aeronautics-<版本>-server.zip`，解压后将 `overrides/` 内容合并到服务端根目录。压缩包已按服务端安装侧筛选，不包含仅客户端模组。该方式为固定版本快照，更新版本时需重新下载并覆盖。
 
-如服务端部署工具支持导入 `.mrpack`，也可使用 `mini-aeronautics-<版本>-server.mrpack`。该文件只包含 25 个服务端与双端条目及对应环境标记，不内嵌模组 JAR。
+如服务端部署工具支持导入 `.mrpack`，也可使用 `mini-aeronautics-<版本>-server.mrpack`。该文件只包含 28 个服务端与双端条目及对应环境标记，不内嵌模组 JAR。
 
 ### 安装 NeoForge 服务端
 
@@ -98,23 +98,26 @@ java -jar neoforge-21.1.269-installer.jar --installServer
 
 | 文件 | 内部结构 | 适用范围 |
 | --- | --- | --- |
-| `mini-aeronautics-<版本>-client.zip` | `manifest.json`、`modlist.html`、`overrides/mods/*.jar`、`overrides/resourcepacks/SodiumTranslations.zip` | 支持 CurseForge 整合包格式的工具或手动安装 41 个客户端模组与 1 个资源包 |
-| `mini-aeronautics-<版本>-server.zip` | `manifest.json`、`modlist.html`、`overrides/mods/*.jar` | 手动安装 25 个服务端模组 |
-| `mini-aeronautics-<版本>-client.mrpack` | `modrinth.index.json`（42 条，含 1 个资源包）；从 Modrinth 下载，不内嵌 | 支持 Modrinth 格式的启动器、GitHub Release 附件 |
-| `mini-aeronautics-<版本>-server.mrpack` | `modrinth.index.json`（25 条）；模组从 Modrinth 下载，不内嵌 | 支持按侧安装 `.mrpack` 的服务端部署工具、GitHub Release 附件 |
-| `mini-aeronautics-<版本>.mrpack` | `modrinth.index.json`（46 条，含 1 个资源包）；带客户端／服务端环境标记，不内嵌 | 自动化上传到 Modrinth 的通用包 |
+| `mini-aeronautics-<版本>-client.zip` | `manifest.json`、`modlist.html`、`overrides/mods/*.jar`、`overrides/resourcepacks/SodiumTranslations.zip` | 支持 CurseForge 整合包格式的工具或手动安装 47 个客户端模组与 1 个资源包 |
+| `mini-aeronautics-<版本>-server.zip` | `manifest.json`、`modlist.html`、`overrides/mods/*.jar` | 手动安装 28 个服务端模组 |
+| `mini-aeronautics-<版本>-client.mrpack` | `modrinth.index.json`（48 条，含 1 个资源包）；从 Modrinth 下载，不内嵌 | 支持 Modrinth 格式的启动器、GitHub Release 附件 |
+| `mini-aeronautics-<版本>-server.mrpack` | `modrinth.index.json`（28 条）；模组从 Modrinth 下载，不内嵌 | 支持按侧安装 `.mrpack` 的服务端部署工具、GitHub Release 附件 |
+| `mini-aeronautics-<版本>.mrpack` | `modrinth.index.json`（52 条，含 1 个资源包）；带客户端／服务端环境标记，不内嵌 | 自动化上传到 Modrinth 的通用包 |
 
 两个 zip 的 `files` 字段为空，模组文件放在 `overrides/mods/`；客户端 zip 另将资源包放在 `overrides/resourcepacks/`，服务端 zip 不含资源包。原因：本包所有模组与资源包均来自 Modrinth，而 `packwiz curseforge export` 会将 Modrinth 文件直接写入 overrides，而不是转换为 CurseForge 项目引用。两个 zip 均不包含 NeoForge 安装器。
 
 ## 启动检查
 
-`0.1.1` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成重装与启动，服务端模组加载、LuckPerms 5.4.150 初始化与离线验证模式均已确认。`0.2.0` 已通过本地静态构建校验，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth；该版本尚未进行服务端运行时测试。完整客户端、图形渲染、语音与下列游戏流程尚未逐项验证；首次发布或更换模组版本后，按此清单补全：
+`0.2.0` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成升级与启动，25 个服务端模组、LuckPerms 5.4.150 初始化、Hard 难度与离线验证模式均已确认。`0.3.0` 已通过本地静态构建校验，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth；该版本尚未进行服务端运行时测试。完整客户端、图形渲染、语音与下列游戏流程尚未逐项验证；首次发布或更换模组版本后，按此清单补全：
 
 - [ ] 使用 packwiz-installer、`client.mrpack` 或 Modrinth 通用 `.mrpack` 新建客户端实例，进入并退出世界。
 - [ ] 使用 `server.zip`、`server.mrpack` 或 packwiz-installer 完成服务端安装并启动，客户端可连接；确认服务端 `mods/` 中不存在 Sodium、Iris 等仅客户端模组。
 - [ ] 在客户端“选项 → 资源包”中启用 Translations for Sodium，确认 Sodium 设置界面出现中文翻译且无资源包格式警告；确认 `resourcepacks/SodiumTranslations.zip` 已安装。
 - [ ] 确认 Resourcify 1.8.10 在客户端正常加载且日志无缺失前置错误，并确认服务端不包含 Resourcify 与 Kotlin for Forge。
 - [ ] 确认 Dynamic Crosshair 9.11、Inventory Profiles Next 2.2.5、libIPN 6.6.3 与 Kotlin for Forge 5.14.0 仅在客户端加载，日志无缺失前置错误，且服务端不包含这些模组。进入世界检查准星在空手、方块与实体目标间切换是否正常，并重点确认与 ImmediatelyFast 共存时 HUD 与准星渲染无异常。
+- [ ] 打开进度界面，确认 Advancements Reloaded 0.6.1 的分类、搜索与进度树显示正常，日志无 Cloth Config 缺失或版本警告；确认它只安装在客户端。
+- [ ] 在创造模式中使用 Liteminer 4.8.0 的批量挖掘与砍树功能，确认 Amber 11.7.1、Konfig 0.10.3 随双端正常加载；检查 Liteminer 自带配置入口是否可用。本包不包含仅 Fabric 的 LiteminerConfig+，不要从客户端安装该附加模组。
+- [ ] 在视频设置中确认 Reese's Sodium Options 2.2.6 的 Sodium 选项界面正常显示，Sodium Extra 0.9.5 的附加选项可用，日志无 Sodium 版本不匹配警告；同时保留 Iris 1.8.14-beta.1 光影加载测试。
 - [ ] 在客户端打开背包与 Inventory Profiles Next 配置界面，验证物品整理、自动补货与配置切换按预期工作；若需要游戏内编辑 Dynamic Crosshair 配置，另行安装兼容 1.21.1 的 YACL。
 - [ ] 在服务端与客户端均安装 Trade Cycling 1.0.23 后连接服务器，对尚未交易过的村民使用交易界面的刷新按钮或默认 C 键，确认交易可刷新且连接无模组不一致警告。
 - [ ] 建造并驾驶一架 Create Aeronautics 载具，确认 Sable 子世界与移动结构正常。

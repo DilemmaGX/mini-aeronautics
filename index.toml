@@ -6,8 +6,18 @@ hash = "edc9040940d6b4bc692a0c54336b3dfdfafba52d63e842787d5606f307160790"
 metafile = true
 
 [[files]]
+file = "mods/advancements-reloaded.pw.toml"
+hash = "ebd2c7f9c0ddc8f2c33912228b756b780207b34b48bf0e207d023c43c1b771af"
+metafile = true
+
+[[files]]
 file = "mods/alternate-current.pw.toml"
 hash = "c9992e6b52793137c6d297f5a1f60e2a7fa0779152b97ff94d74de356a2e1296"
+metafile = true
+
+[[files]]
+file = "mods/amber.pw.toml"
+hash = "5a2746804ccaad07d4ae18201741431cd152928507be3ae609788bc4c7a9f81a"
 metafile = true
 
 [[files]]
@@ -116,6 +126,11 @@ hash = "5de4d93c3ec1703150b09291b7f6c12591b2b4e6e5f1289bff43fff9a4733a50"
 metafile = true
 
 [[files]]
+file = "mods/konfig.pw.toml"
+hash = "cbace54274392a83ec60c5a8bf33d3d38f563c743574689b1704d6fae36a9a03"
+metafile = true
+
+[[files]]
 file = "mods/kotlin-for-forge.pw.toml"
 hash = "2951642231acc20c46a1d3e0f06f478b474be1f537d392c33e18b7416a93f9ee"
 metafile = true
@@ -128,6 +143,11 @@ metafile = true
 [[files]]
 file = "mods/libipn.pw.toml"
 hash = "c25c13a7a579794e791b0a4cd6a0e20aecf1325033e02053215acb363ea2a95b"
+metafile = true
+
+[[files]]
+file = "mods/liteminer.pw.toml"
+hash = "ab1ddcee77c3f7f85170e9f052b2201973cf88ec0e8db365bc3fa150440d54a4"
 metafile = true
 
 [[files]]
@@ -166,6 +186,11 @@ hash = "2e52bfe6ae6f08ddb9bea8c302749f1795ce4fb3fc6f0900c08653f2e239220f"
 metafile = true
 
 [[files]]
+file = "mods/reeses-sodium-options.pw.toml"
+hash = "13ca0ced59c7beec4d2ce1c102bddb253e75c0069723194ecbe386540b150299"
+metafile = true
+
+[[files]]
 file = "mods/rei-create-integration-fix.pw.toml"
 hash = "60ded1737444645cacc2bb35180c58b9206bb6220066065f27cbfd784389e5a7"
 metafile = true
@@ -193,6 +218,11 @@ metafile = true
 [[files]]
 file = "mods/simple-voice-chat.pw.toml"
 hash = "6c5bdbb45ba6614a7fad046616afb1220c5763dc313c7557a26af88676be714f"
+metafile = true
+
+[[files]]
+file = "mods/sodium-extra.pw.toml"
+hash = "b0edfdc639264b0cf217cc34ecd085d1248a187abb9d09effb88b7e400e9164b"
 metafile = true
 
 [[files]]

@@ -228,3 +228,33 @@ en = "libIPN"
 project_id = "qpPoAL6m"
 purpose = "功能"
 en = "Trade Cycling"
+
+[[mod]]
+project_id = "tLuRLqpa"
+purpose = "界面"
+en = "Advancements Reloaded"
+
+[[mod]]
+project_id = "VTnHoofC"
+purpose = "功能"
+en = "Liteminer"
+
+[[mod]]
+project_id = "vjGZJDu5"
+purpose = "前置"
+en = "Amber"
+
+[[mod]]
+project_id = "pp7kIrlM"
+purpose = "前置"
+en = "Konfig"
+
+[[mod]]
+project_id = "PtjYWJkn"
+purpose = "优化"
+en = "Sodium Extra"
+
+[[mod]]
+project_id = "Bh37bMuy"
+purpose = "界面"
+en = "Reese's Sodium Options"

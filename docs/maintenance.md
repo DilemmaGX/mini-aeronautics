@@ -56,15 +56,15 @@ python scripts/build_dist.py
 
 ```text
 dist/
-├─ mini-aeronautics-0.2.0-client.zip
-├─ mini-aeronautics-0.2.0-server.zip
-├─ mini-aeronautics-0.2.0-client.mrpack
-├─ mini-aeronautics-0.2.0-server.mrpack
-├─ mini-aeronautics-0.2.0.mrpack
+├─ mini-aeronautics-0.3.0-client.zip
+├─ mini-aeronautics-0.3.0-server.zip
+├─ mini-aeronautics-0.3.0-client.mrpack
+├─ mini-aeronautics-0.3.0-server.mrpack
+├─ mini-aeronautics-0.3.0.mrpack
 └─ SHA256SUMS.txt
 ```
 
-`SHA256SUMS.txt` 覆盖 GitHub Release 的四个整合包附件（两个 zip、两个按侧 `.mrpack`）。通用 `mini-aeronautics-0.2.0.mrpack` 是上传到 Modrinth 的完整清单，不属于 GitHub Release 附件，也不写入该文件的校验和。GitHub Release 还会附带 `LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`。
+`SHA256SUMS.txt` 覆盖 GitHub Release 的四个整合包附件（两个 zip、两个按侧 `.mrpack`）。通用 `mini-aeronautics-0.3.0.mrpack` 是上传到 Modrinth 的完整清单，不属于 GitHub Release 附件，也不写入该文件的校验和。GitHub Release 还会附带 `LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`。
 
 `pack_names.py` 首次运行或遇到新锁定版本时访问 Modrinth API，并将显示版本写入 `scripts/mod_versions.json`；该缓存与重命名只覆盖 `mods/`，资源包保留上游 ZIP 文件名。之后 `pack_names.py --check --offline`、`validate_pack.py` 与 CI 校验只读取该缓存。修改模组、资源包或版本后，需同时提交 `.pw.toml`、`index.toml` 与 `scripts/mod_versions.json`。
 
@@ -72,21 +72,21 @@ dist/
 
 `scripts/validate_pack.py` 与 `scripts/build_dist.py` 在以下任一检查失败时以非零状态退出：
 
-- **元数据**：`pack.toml` 的名称、SemVer 版本、Minecraft 与 NeoForge 版本；`index.toml` 与各 `.pw.toml` 的哈希是否最新；45 个模组与 1 个资源包是否全部锁定到 Modrinth 项目、版本与下载地址；`side` 是否与预期集合一致；模组 `filename` 是否符合命名表生成的 `[用途]英文名-版本.jar`，资源包是否为合法的 `.zip` 文件名。
-- **客户端 zip**：`manifest.json` 的名称、版本、NeoForge 加载器、`files: []` 与 `overrides` 字段；`overrides/mods/` 是否恰好包含 41 个客户端模组 jar，`overrides/resourcepacks/` 是否恰好包含 `SodiumTranslations.zip`；每个文件的 SHA-512 是否与元数据一致；`modlist.html` 是否列出同一组 42 个条目；是否存在额外文件。
-- **服务端 zip**：与客户端 zip 相同的结构校验，模组集合恰好为 25 个 `both` 与 `server` 模组，且不包含资源包或仅客户端模组；出现仅客户端条目会报错。
-- **通用 `.mrpack`**：`modrinth.index.json` 的版本与依赖、全部 46 个文件条目（45 个模组与 1 个资源包）、下载地址与哈希，以及 `client`／`server` 环境标记。
-- **按侧 `.mrpack`**：从通用清单筛选的独立文件；客户端版恰好包含 42 个条目（41 个模组与 1 个资源包，42 个条目的下载地址与环境标记均校验），服务端版恰好包含 25 个模组条目；同样校验哈希、环境标记与无多余内嵌文件。
+- **元数据**：`pack.toml` 的名称、SemVer 版本、Minecraft 与 NeoForge 版本；`index.toml` 与各 `.pw.toml` 的哈希是否最新；51 个模组与 1 个资源包是否全部锁定到 Modrinth 项目、版本与下载地址；`side` 是否与预期集合一致；模组 `filename` 是否符合命名表生成的 `[用途]英文名-版本.jar`，资源包是否为合法的 `.zip` 文件名。
+- **客户端 zip**：`manifest.json` 的名称、版本、NeoForge 加载器、`files: []` 与 `overrides` 字段；`overrides/mods/` 是否恰好包含 47 个客户端模组 jar，`overrides/resourcepacks/` 是否恰好包含 `SodiumTranslations.zip`；每个文件的 SHA-512 是否与元数据一致；`modlist.html` 是否列出同一组 48 个条目；是否存在额外文件。
+- **服务端 zip**：与客户端 zip 相同的结构校验，模组集合恰好为 28 个 `both` 与 `server` 模组，且不包含资源包或仅客户端模组；出现仅客户端条目会报错。
+- **通用 `.mrpack`**：`modrinth.index.json` 的版本与依赖、全部 52 个文件条目（51 个模组与 1 个资源包）、下载地址与哈希，以及 `client`／`server` 环境标记。
+- **按侧 `.mrpack`**：从通用清单筛选的独立文件；客户端版恰好包含 48 个条目（47 个模组与 1 个资源包，48 个条目的下载地址与环境标记均校验），服务端版恰好包含 28 个模组条目；同样校验哈希、环境标记与无多余内嵌文件。
 
 单独校验已有导出文件：
 
 ```powershell
 python scripts/validate_pack.py `
-  --client-zip dist/mini-aeronautics-0.2.0-client.zip `
-  --server-zip dist/mini-aeronautics-0.2.0-server.zip `
-  --mrpack dist/mini-aeronautics-0.2.0.mrpack `
-  --client-mrpack dist/mini-aeronautics-0.2.0-client.mrpack `
-  --server-mrpack dist/mini-aeronautics-0.2.0-server.mrpack
+  --client-zip dist/mini-aeronautics-0.3.0-client.zip `
+  --server-zip dist/mini-aeronautics-0.3.0-server.zip `
+  --mrpack dist/mini-aeronautics-0.3.0.mrpack `
+  --client-mrpack dist/mini-aeronautics-0.3.0-client.mrpack `
+  --server-mrpack dist/mini-aeronautics-0.3.0-server.mrpack
 ```
 
 ## 打包命名
@@ -137,7 +137,9 @@ packwiz serve
 
 新增客户端资源包使用同样的 `packwiz modrinth add --project-id <项目ID> --version-id <版本ID>` 命令，确认元数据写入 `resourcepacks/`，将 `side` 设为 `client`，在 `scripts/validate_pack.py` 的 `EXPECTED_RESOURCEPACKS` 中登记，并更新 `INCLUDED-MODS.md`、`THIRD-PARTY-NOTICES.md` 与计数。当前方案只把资源包安装到实例，不合并 `options.txt`，因此资源包需由玩家在游戏内启用。
 
-`packwiz update --all` 会同时更新全部锁定项。当前包中的 Sable、Sodium、Iris 与两个兼容模组存在版本约束，更新前需按 [INCLUDED-MODS.md](../INCLUDED-MODS.md#版本与兼容性说明) 评估整组版本。
+`packwiz update --all` 会同时更新全部锁定项。当前包中的 Sable、Sodium、Iris、Sodium Extra、Reese's Sodium Options 与两个兼容模组存在版本约束：Sodium Extra 0.9.5 与 Reese's Sodium Options 2.2.6 锁定 Sodium `0.8.13+mc1.21.1`，更新的 1.21.1 构建要求 Sodium `>=0.8.14` 或 `>=0.8.15`，而当前 Iris 1.8.14-beta.1 依赖 Sodium 0.8.13。更新前需按 [INCLUDED-MODS.md](../INCLUDED-MODS.md#版本与兼容性说明) 评估整组版本。
+
+Advancements Reloaded 的 1.21.1 NeoForge 构建均为 beta，当前锁定 0.6.1；LiteminerConfig+ 仅有 Fabric 构建且 Liteminer 4.8.0 已自带配置，因此不加入本包。Liteminer 4.8.0 的 NeoForge 前置为 Amber 与 Konfig，由 packwiz 自动锁定。
 
 LuckPerms 在 1.21.1 上单独锁定 `5.4.150`（Modrinth 标记为 1.21.4）：`5.4.140` 会在玩家入服时触发 `Invalid player data`，`5.4.158` 与 `5.5.x` 在 1.21.1 上存在启动或命令兼容问题。更新该模组前需先回归玩家入服、权限检查与命令上下文。
 
@@ -148,7 +150,7 @@ LuckPerms 在 1.21.1 上单独锁定 `5.4.150`（Modrinth 标记为 1.21.4）：
 项目维护者原创的构建脚本、工作流、文档与 packwiz 配置按 [`LICENSE.md`](../LICENSE.md) 中的 BSD-3-Clause 授权。该许可不覆盖第三方模组、JAR、名称、图标或其他资产；这些内容继续适用各自的许可证，完整清单与统计见 [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md)。
 
 - `.mrpack` 只包含 Modrinth 下载清单、哈希与必要覆盖文件，不内嵌第三方模组 JAR 或资源包 ZIP；资源包条目在客户端所需、服务端不受支持。
-- `client.zip` 与 `server.zip` 含从 Modrinth CDN 下载的第三方 JAR 原件，`client.zip` 另含 CC0-1.0 的 `Translations for Sodium` 资源包 ZIP。公开分发前需核对各项目条款；当前 45 个模组的清单包含 7 个 All-Rights-Reserved 模组、1 个 CC-BY-NC-SA-4.0 模组、2 个 AGPL-3.0-or-later 模组、PolyForm Shield、Simulated Project License、Create Mod License 与 tr7zw Protective License 等非宽松许可。
+- `client.zip` 与 `server.zip` 含从 Modrinth CDN 下载的第三方 JAR 原件，`client.zip` 另含 CC0-1.0 的 `Translations for Sodium` 资源包 ZIP。公开分发前需核对各项目条款；当前 51 个模组的清单包含 7 个 All-Rights-Reserved 模组、1 个 CC-BY-NC-SA-4.0 模组、2 个 AGPL-3.0-or-later 模组、PolyForm Shield、Simulated Project License、Create Mod License 与 tr7zw Protective License 等非宽松许可。
 - 发布时同时附带 `LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`，不要移除其中的版权与许可提示。新增或升级模组时，许可证变化必须反映到第三方说明中。
 
 ## CI
@@ -175,21 +177,21 @@ Modrinth 仅接收通用 `.mrpack`，不上传两个 zip 或两个按侧 `.mrpac
 
 | 标签示例 | GitHub Release | Modrinth `version_type` |
 | --- | --- | --- |
-| `v0.2.0` | 正式发布 | `release` |
-| `v0.2.0-beta.1` | 预发布 | `beta` |
-| `v0.2.0-alpha.1` | 预发布 | `alpha` |
+| `v0.3.0` | 正式发布 | `release` |
+| `v0.3.0-beta.1` | 预发布 | `beta` |
+| `v0.3.0-alpha.1` | 预发布 | `alpha` |
 
 同一个 Modrinth 版本号不可重复上传。
 
 ### 发布新版本
 
-1. 修改 `pack.toml` 的 `version`（例如 `0.1.1` → `0.2.0`）。模组有改动时，先更新 `scripts/mod_names.toml`、`mods/` 与 `scripts/mod_versions.json`；资源包有改动时更新 `resourcepacks/`。运行 `python scripts/pack_names.py` 和 `packwiz refresh`，并提交更新后的 `index.toml`。
+1. 修改 `pack.toml` 的 `version`（例如 `0.2.0` → `0.3.0`）。模组有改动时，先更新 `scripts/mod_names.toml`、`mods/` 与 `scripts/mod_versions.json`；资源包有改动时更新 `resourcepacks/`。运行 `python scripts/pack_names.py` 和 `packwiz refresh`，并提交更新后的 `index.toml`。
 2. 提交改动到 `main`，确认 CI 通过。
 3. 创建并推送与 `pack.toml` 一致的标签：
 
    ```bash
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v0.3.0
+   git push origin v0.3.0
    ```
 
 4. 等待 Release 工作流完成。

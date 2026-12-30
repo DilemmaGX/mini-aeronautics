@@ -89,6 +89,11 @@
     "version": "3.11.4",
     "version_number": "3.11.4"
   },
+  "T819dLGI": {
+    "project_id": "PtjYWJkn",
+    "version": "0.9.5",
+    "version_number": "mc1.21.1-0.9.5+neoforge"
+  },
   "UjX6dr61": {
     "project_id": "LNytGWDc",
     "version": "6.0.10",
@@ -104,6 +109,11 @@
     "version": "1.10",
     "version_number": "1.21-1.10"
   },
+  "XPzKMqRr": {
+    "project_id": "pp7kIrlM",
+    "version": "0.10.3",
+    "version_number": "0.10.3+1.21.1"
+  },
   "XTVZDOol": {
     "project_id": "R2OftAxM",
     "version": "1.3.4",
@@ -118,6 +128,11 @@
     "project_id": "nfn13YXA",
     "version": "16.0.799",
     "version_number": "16.0.799+neoforge"
+  },
+  "bLJZSBmQ": {
+    "project_id": "tLuRLqpa",
+    "version": "0.6.1",
+    "version_number": "0.6.1+neoforge-1.21.1"
   },
   "cxUohR7A": {
     "project_id": "jCrJ4iGH",
@@ -164,10 +179,25 @@
     "version": "19.0.0.1",
     "version_number": "19.0.0.1"
   },
+  "kaD3D1LR": {
+    "project_id": "vjGZJDu5",
+    "version": "11.7.1",
+    "version_number": "11.7.1+1.21.1"
+  },
+  "me0ONVph": {
+    "project_id": "VTnHoofC",
+    "version": "4.8.0",
+    "version_number": "4.8.0+1.21.1"
+  },
   "nJBE6tif": {
     "project_id": "KuNKN7d2",
     "version": "2.3.0",
     "version_number": "2.3.0+mc1.21-1.21.1"
+  },
+  "nRS0RBpc": {
+    "project_id": "Bh37bMuy",
+    "version": "2.2.6",
+    "version_number": "mc1.21.1-2.2.6+neoforge"
   },
   "pp9lpd91": {
     "project_id": "NNAgCjsB",
