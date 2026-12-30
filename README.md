@@ -1,61 +1,61 @@
 # mini-aeronautics
 
-基于 [packwiz](https://packwiz.infra.link/) 的 NeoForge 整合包，包含 Create Aeronautics、Farmer's Delight、Sophisticated Backpacks、Xaero 地图、Liteminer、Advancements Reloaded、客户端与服务端性能优化，以及自定义皮肤、Iris 光影和 Sodium 简体中文翻译资源包。客户端与专用服务端共用同一份模组元数据，通过 `side` 字段区分安装范围；项目只维护 Minecraft 1.21.1 这一条版本线。
+A NeoForge modpack managed with [packwiz](https://packwiz.infra.link/), built around Create Aeronautics, Farmer's Delight, Sophisticated Backpacks, Xaero's maps, Liteminer, Advancements Reloaded, client- and server-side performance mods, custom skins, Iris shaders, and a Simplified Chinese translation resource pack for Sodium. The client and dedicated server share one set of mod metadata, with installation scope separated by the `side` field. The project maintains only the Minecraft 1.21.1 line.
 
-| 项目 | 当前值 |
+| Item | Current value |
 | --- | --- |
-| 整合包版本 | `0.3.1` |
+| Pack version | `0.3.1` |
 | Minecraft | `1.21.1` |
 | NeoForge | `21.1.269` |
-| 模组与资源包 | 51 个模组：双端 24、仅客户端 23、仅服务端 4；另有 1 个仅客户端资源包 |
-| 导出包 | 客户端／服务端 zip、通用与按侧 `.mrpack` |
-| 项目许可证 | BSD-3-Clause；第三方模组保留各自许可证 |
+| Mods and resource packs | 51 mods: 24 on both sides, 23 client-only, 4 server-only; plus 1 client-only resource pack |
+| Exports | Client/server ZIPs, universal `.mrpack`, and side-specific `.mrpack` files |
+| Project license | BSD-3-Clause; third-party mods retain their own licenses |
 
-模组的版本、安装侧和兼容性限制见 [INCLUDED-MODS.md](INCLUDED-MODS.md)。
+For per-mod versions, installation sides, and compatibility limits, see [INCLUDED-MODS.md](INCLUDED-MODS.md).
 
-## 下载
+## Downloads
 
-推送 `v*` 标签后，Release 工作流会创建 GitHub Release 并附带以下文件：
+Pushing a `v*` tag makes the Release workflow create a GitHub Release with the following files:
 
-| 文件 | 格式 | 内容 |
+| File | Format | Contents |
 | --- | --- | --- |
-| `mini-aeronautics-<版本>-client.zip` | CurseForge 整合包格式 | 47 个客户端模组（位于 `overrides/mods/`）和 1 个资源包（位于 `overrides/resourcepacks/`） |
-| `mini-aeronautics-<版本>-server.zip` | CurseForge 整合包格式 | 28 个服务端模组，jar 位于 `overrides/mods/` |
-| `mini-aeronautics-<版本>-client.mrpack` | Modrinth 整合包格式 | 48 个客户端安装条目（47 个模组与 1 个资源包）及其环境标记 |
-| `mini-aeronautics-<版本>-server.mrpack` | Modrinth 整合包格式 | 28 个服务端安装条目及其环境标记 |
-| `SHA256SUMS.txt` | 校验和 | 上述四个整合包文件的 SHA-256 |
+| `mini-aeronautics-<version>-client.zip` | CurseForge modpack format | 47 client mods under `overrides/mods/` and 1 resource pack under `overrides/resourcepacks/` |
+| `mini-aeronautics-<version>-server.zip` | CurseForge modpack format | 28 server mods, with JARs under `overrides/mods/` |
+| `mini-aeronautics-<version>-client.mrpack` | Modrinth modpack format | 48 client installation entries (47 mods and 1 resource pack) with environment flags |
+| `mini-aeronautics-<version>-server.mrpack` | Modrinth modpack format | 28 server installation entries with environment flags |
+| `SHA256SUMS.txt` | Checksums | SHA-256 digests of the four modpack files above |
 
-Release 同时附带 `LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`。`mini-aeronautics-<版本>.mrpack` 是包含 52 条完整清单（51 个模组与 1 个资源包）的通用包，由同一工作流上传至 Modrinth，不单独作为 GitHub Release 资产。
+The Release also attaches `LICENSE.md` and `THIRD-PARTY-NOTICES.md`. `mini-aeronautics-<version>.mrpack` is the universal package containing all 52 entries (51 mods and 1 resource pack); the same workflow uploads it to Modrinth, and it is not attached separately to the GitHub Release.
 
-两个 zip 是含模组文件的整合包，不是安装器；不包含 NeoForge 安装器、启动脚本、EULA、配置或世界数据。所有 `.mrpack` 均使用 Modrinth 下载清单，不内嵌模组文件。Translations for Sodium 会安装到 `resourcepacks/SodiumTranslations.zip`，但不会被自动启用，需在游戏内手动选择。
+The two ZIPs are modpack archives with embedded mod files, not installers. They do not contain a NeoForge installer, launch scripts, EULA, configuration files, or world data. Every `.mrpack` uses a Modrinth download manifest and does not embed mod files. Translations for Sodium is installed to `resourcepacks/SodiumTranslations.zip` but is not enabled automatically; select it manually in game.
 
-## 文档
+## Documentation
 
-| 文档 | 内容 |
+| Document | Contents |
 | --- | --- |
-| [包含的模组](INCLUDED-MODS.md) | 模组与资源包版本、作者、安装侧、用途与兼容性说明 |
-| [第三方模组许可证说明](THIRD-PARTY-NOTICES.md) | 51 个模组与 1 个资源包在 Modrinth 上声明的许可证与再分发提示 |
-| [安装与启动检查](docs/installation.md) | 客户端与服务端安装、光影、服务端配置、启动检查项 |
-| [维护与发布](docs/maintenance.md) | 本地构建、校验范围、打包命名、模组变更、CI 与 Modrinth 发布 |
+| [Included mods](INCLUDED-MODS.md) | Mod and resource pack versions, authors, installation sides, purposes, and compatibility notes |
+| [Third-party notices](THIRD-PARTY-NOTICES.md) | Modrinth-declared licenses and redistribution notes for 51 mods and 1 resource pack |
+| [Installation and startup checklist](docs/installation.md) | Client and server installation, shaders, server configuration, and startup checks |
+| [Maintenance and releases](docs/maintenance.md) | Local builds, validation scope, packaged file naming, mod changes, CI, and Modrinth publishing |
 
-## 品牌资产
+## Branding assets
 
-| 用途 | 文件 |
+| Purpose | Files |
 | --- | --- |
-| 深色背景项目图标（Modrinth icon） | [icon-dark-512.png](branding/icon-dark-512.png)、[icon-dark-1024.png](branding/icon-dark-1024.png) |
-| 透明背景头图（项目头图） | [icon-512.png](branding/icon-512.png)、[icon-1024.png](branding/icon-1024.png) |
-| 可编辑母版 | [icon.svg](branding/icon.svg) |
+| Dark-background project icon (Modrinth icon) | [icon-dark-512.png](branding/icon-dark-512.png), [icon-dark-1024.png](branding/icon-dark-1024.png) |
+| Transparent-background banner (project banner) | [icon-512.png](branding/icon-512.png), [icon-1024.png](branding/icon-1024.png) |
+| Editable source | [icon.svg](branding/icon.svg) |
 
-## 验证状态
+## Verification status
 
-`0.3.1` 是品牌资产补丁版本，模组与资源包清单和 `0.3.0` 相同；其元数据与全部五种导出包已通过本地静态校验，覆盖清单、安装侧、哈希和文件白名单，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth，未单独部署到托管服务器。`0.3.0` 的服务端包已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成升级与启动：28 个服务端模组正常加载，LuckPerms 5.4.150 权限处理器初始化成功，服务端保持 Hard 难度并以离线验证模式运行。真实客户端的图形界面、渲染、语音与游戏流程尚未逐项验证，检查项见 [安装与启动检查](docs/installation.md#启动检查)。
+`0.3.1` is the current branding patch, with the same mod and resource pack set as `0.3.0`. Its metadata and all five export packages pass local static validation for manifests, installation sides, hashes, and file allowlists. The release workflow rebuilds the same set of artifacts and uploads the universal `.mrpack` to Modrinth. This version is not deployed separately to Modrinth Hosting. The `0.3.0` server package has been upgraded and started on a Modrinth Hosting NeoForge 1.21.1 dedicated server: all 28 server mods load, the LuckPerms 5.4.150 permission handler initializes successfully, and the server stays on Hard difficulty in offline authentication mode. A real client's GUI, rendering, voice chat, and gameplay flows have not yet been verified item by item; see the [Startup checklist](docs/installation.md#startup-checklist). Documentation-only updates, including this English documentation refresh, do not change pack metadata and do not require a new version or release.
 
-## 许可证
+## License
 
-本仓库原创的构建脚本、工作流、文档与 packwiz 配置按 [BSD-3-Clause](LICENSE.md) 授权；该许可不适用于第三方模组与资源包。51 个模组与 1 个资源包在 Modrinth 上声明的许可证与再分发提示见 [第三方模组许可证说明](THIRD-PARTY-NOTICES.md)。其中 7 个模组为 All-Rights-Reserved，另有 CC-BY-NC-SA-4.0、CC0-1.0、AGPL-3.0-or-later 与多种自定义许可；`.mrpack` 不内嵌模组 JAR，带文件的客户端／服务端 zip 仍分别适用各项目条款。
+Original build scripts, workflows, documentation, and packwiz configuration in this repository are licensed under [BSD-3-Clause](LICENSE.md). That license does not apply to third-party mods or resource packs. Modrinth-declared licenses and redistribution notes for the 51 mods and 1 resource pack are listed in [Third-party notices](THIRD-PARTY-NOTICES.md). Seven mods are All-Rights-Reserved, and others use CC-BY-NC-SA-4.0, CC0-1.0, AGPL-3.0-or-later, and several custom licenses. The `.mrpack` files do not embed mod JARs; the file-bearing client and server ZIPs remain subject to each project's terms.
 
-## 参考
+## References
 
-- 文档结构与发布流程参考 [Fabulously Optimized](https://github.com/Fabulously-Optimized/fabulously-optimized)。
-- 项目的 BSD-3-Clause 许可证选择参考 [Fabulously Optimized 的 LICENSE.md](https://github.com/Fabulously-Optimized/fabulously-optimized/blob/main/LICENSE.md)。
-- 模组列表格式参考 Fabulously Optimized 的 [Included mods](https://wiki.download.fo/included-mods)；各模组作者与项目链接见 [INCLUDED-MODS.md](INCLUDED-MODS.md)。
+- Documentation structure and release workflow are inspired by [Fabulously Optimized](https://github.com/Fabulously-Optimized/fabulously-optimized).
+- The BSD-3-Clause license choice follows [Fabulously Optimized's LICENSE.md](https://github.com/Fabulously-Optimized/fabulously-optimized/blob/main/LICENSE.md).
+- The mod list format follows Fabulously Optimized's [Included mods](https://wiki.download.fo/included-mods); see [INCLUDED-MODS.md](INCLUDED-MODS.md) for project and author links.

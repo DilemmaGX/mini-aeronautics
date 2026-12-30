@@ -1,155 +1,155 @@
-# 包含的模组
+# Included mods
 
 > **mini-aeronautics 0.3.1** · Minecraft 1.21.1 · NeoForge 21.1.269
 
-本表列出当前版本锁定的 **51** 个模组和 **1** 个资源包，按主要用途分组。名称链接到 Modrinth 项目页，作者链接到对应的 Modrinth 用户页（RCIF 作者链接到 GitHub）；完整版本号、下载地址与哈希见 [`mods/`](mods/) 与 [`resourcepacks/`](resourcepacks/) 下的 `.pw.toml` 文件。
+This table lists the **51** mods and **1** resource pack pinned by the current version, grouped by primary purpose. Mod names link to Modrinth project pages, and author names link to Modrinth user profiles (the RCIF author links to GitHub). Full version numbers, download URLs, and hashes are in the `.pw.toml` files under [`mods/`](mods/) and [`resourcepacks/`](resourcepacks/).
 
-**安装侧：**“双端”进入客户端与服务端包，“仅客户端”只进入客户端包，“仅服务端”只进入服务端包。当前为双端 **24**、仅客户端 **23**、仅服务端 **4**，客户端包共 **47** 个模组和 **1** 个资源包，服务端包共 **28** 个模组。导出后的 jar 文件名遵循 `[用途]英文名-版本.jar`，对应表见 [`scripts/mod_names.toml`](scripts/mod_names.toml)；资源包保留上游 ZIP 文件名。
+**Installation sides:** “Both” enters the client and server packages, “Client only” enters the client package only, and “Server only” enters the server package only. The current set has **24** mods on both sides, **23** client-only, and **4** server-only; the client package contains **47** mods and **1** resource pack, and the server package contains **28** mods. Exported JAR filenames follow a bracketed purpose tag, English name, and version pattern; the tags and names are defined in [`scripts/mod_names.toml`](scripts/mod_names.toml), while the resource pack keeps its upstream ZIP filename.
 
-各模组在 Modrinth 上声明的许可证与再分发提示见 [第三方模组许可证说明](THIRD-PARTY-NOTICES.md)；项目原创内容的许可证为 [BSD-3-Clause](LICENSE.md)，不适用于第三方模组。
+Licenses declared on Modrinth and redistribution notes are in [Third-party notices](THIRD-PARTY-NOTICES.md). Original project content is licensed under [BSD-3-Clause](LICENSE.md), which does not apply to third-party mods.
 
-## 核心玩法
+## Core gameplay
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) | [Creators of Aeronautics](https://github.com/Creators-of-Aeronautics) | 1.3.3 | 双端 | Create 航空学扩展，添加飞艇、飞机与汽车等可驾驶载具；发布物内置 Aeronautics、Offroad 与 Simulated |
-| [Create](https://modrinth.com/mod/create) | [simibubi](https://modrinth.com/user/simibubi) | 6.0.10 | 双端 | Create 本体，添加基于齿轮、应力与流水线的机械；内置 Flywheel 1.0.6 与 Ponder 1.0.82 |
-| [Farmer's Delight](https://modrinth.com/mod/farmers-delight) | [vectorwing](https://modrinth.com/user/vectorwing) | 1.3.4 | 双端 | 扩展农业、食材与烹饪系统，添加作物、厨具与料理 |
+| [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) | [Creators of Aeronautics](https://github.com/Creators-of-Aeronautics) | 1.3.3 | Both | Add-on for Create adding drivable vehicles such as airships, planes, and automobiles; its distribution includes Aeronautics, Offroad, and Simulated |
+| [Create](https://modrinth.com/mod/create) | [simibubi](https://modrinth.com/user/simibubi) | 6.0.10 | Both | Core Create mod adding gear-, stress-, and processing-line machinery; bundles Flywheel 1.0.6 and Ponder 1.0.82 |
+| [Farmer's Delight](https://modrinth.com/mod/farmers-delight) | [vectorwing](https://modrinth.com/user/vectorwing) | 1.3.4 | Both | Expands farming, ingredients, and cooking with new crops, cookware, and meals |
 
-## 玩法辅助
+## Gameplay utilities
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Liteminer](https://modrinth.com/mod/liteminer) | [iamkaf](https://modrinth.com/user/iamkaf) | 4.8.0 | 双端 | 按住快捷键批量挖掘相连方块、砍树或按预设形状挖掘；本包安装 NeoForge 版本并附带其自带配置所需的 Amber 与 Konfig |
+| [Liteminer](https://modrinth.com/mod/liteminer) | [iamkaf](https://modrinth.com/user/iamkaf) | 4.8.0 | Both | Hold a hotkey to vein-mine connected blocks, fell trees, or mine preset shapes; this pack installs the NeoForge build with Amber and Konfig for its built-in configuration |
 
-## 前置库
+## Libraries
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Sable](https://modrinth.com/mod/sable) | [ryanhcode](https://modrinth.com/user/ryanhcode) | 2.0.6 | 双端 | 移动方块结构（子世界）前置库，内置 Veil |
-| [Sophisticated Core](https://modrinth.com/mod/sophisticated-core) | [P3pp3rF1y](https://modrinth.com/user/P3pp3rF1y) | 1.5.56 | 双端 | Sophisticated 系列模组的共享功能库；本包中作为精密背包的必需前置，内置可选的 Create 兼容逻辑 |
-| [Architectury API](https://modrinth.com/mod/architectury-api) | [MaxNeedsSnacks](https://modrinth.com/user/MaxNeedsSnacks)、[Juuz](https://modrinth.com/user/Juuz) | 13.0.12 | 仅客户端 | 跨加载器 API；本包中作为 REI 的客户端前置 |
-| [Cloth Config API](https://modrinth.com/mod/cloth-config) | [shedaniel](https://modrinth.com/user/shedaniel) | 15.0.166 | 仅客户端 | 配置界面 API；REI 与 Advancements Reloaded 的必需前置，同时供 Dynamic FPS 等客户端模组使用 |
-| [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) | [thedarkcolour](https://modrinth.com/user/thedarkcolour) | 5.14.0 | 仅客户端 | Kotlin 运行时与语言库；本包中作为 Resourcify、Inventory Profiles Next 与 libIPN 的客户端前置，由 packwiz 随 Resourcify 自动锁定 |
-| [libIPN](https://modrinth.com/mod/libipn) | [blackd](https://modrinth.com/user/blackd) | 6.6.3 | 仅客户端 | Inventory Profiles Next 的客户端前置库；需要 Kotlin for Forge 加载器版本 `>=5.7`，现有 5.14.0 满足 |
-| [Amber](https://modrinth.com/mod/amber) | [iamkaf](https://modrinth.com/user/iamkaf) | 11.7.1 | 双端 | iamkaf 模组共用的运行时与功能库；本包中作为 Liteminer 4.8.0 的必需前置，由 packwiz 自动锁定 |
-| [Konfig](https://modrinth.com/mod/konfig) | [iamkaf](https://modrinth.com/user/iamkaf) | 0.10.3 | 双端 | iamkaf 模组共用的配置库；本包中作为 Liteminer 4.8.0 的必需前置，由 packwiz 自动锁定 |
+| [Sable](https://modrinth.com/mod/sable) | [ryanhcode](https://modrinth.com/user/ryanhcode) | 2.0.6 | Both | Library for moving block structures (sub-levels); bundles Veil |
+| [Sophisticated Core](https://modrinth.com/mod/sophisticated-core) | [P3pp3rF1y](https://modrinth.com/user/P3pp3rF1y) | 1.5.56 | Both | Shared library for the Sophisticated series; required by Sophisticated Backpacks in this pack, and contains optional Create compatibility logic |
+| [Architectury API](https://modrinth.com/mod/architectury-api) | [MaxNeedsSnacks](https://modrinth.com/user/MaxNeedsSnacks), [Juuz](https://modrinth.com/user/Juuz) | 13.0.12 | Client only | Cross-loader API; used here as a client-side REI prerequisite |
+| [Cloth Config API](https://modrinth.com/mod/cloth-config) | [shedaniel](https://modrinth.com/user/shedaniel) | 15.0.166 | Client only | Configuration-screen API; required by REI and Advancements Reloaded, and used by Dynamic FPS and other client mods |
+| [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) | [thedarkcolour](https://modrinth.com/user/thedarkcolour) | 5.14.0 | Client only | Kotlin runtime and language library; client prerequisite for Resourcify, Inventory Profiles Next, and libIPN in this pack, pinned automatically by packwiz with Resourcify |
+| [libIPN](https://modrinth.com/mod/libipn) | [blackd](https://modrinth.com/user/blackd) | 6.6.3 | Client only | Client library for Inventory Profiles Next; requires Kotlin for Forge loader version `>=5.7`, satisfied by the bundled 5.14.0 |
+| [Amber](https://modrinth.com/mod/amber) | [iamkaf](https://modrinth.com/user/iamkaf) | 11.7.1 | Both | Shared runtime and utility library for iamkaf mods; required by Liteminer 4.8.0 and pinned automatically by packwiz |
+| [Konfig](https://modrinth.com/mod/konfig) | [iamkaf](https://modrinth.com/user/iamkaf) | 0.10.3 | Both | Shared configuration library for iamkaf mods; required by Liteminer 4.8.0 and pinned automatically by packwiz |
 
-## 存储与背包
+## Storage and backpacks
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Sophisticated Backpacks](https://modrinth.com/mod/sophisticated-backpacks) | [P3pp3rF1y](https://modrinth.com/user/P3pp3rF1y) | 3.26.30 | 双端 | 添加可升级的存储背包与多种功能升级，支持物品快捷存取与背包放置 |
+| [Sophisticated Backpacks](https://modrinth.com/mod/sophisticated-backpacks) | [P3pp3rF1y](https://modrinth.com/user/P3pp3rF1y) | 3.26.30 | Both | Adds upgradeable storage backpacks with many functional upgrades, quick item transfer, and backpack placement |
 
-## 交易辅助
+## Trading utilities
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Trade Cycling](https://modrinth.com/mod/trade-cycling) | [henkelmax](https://modrinth.com/user/henkelmax) | 1.0.23 | 双端 | 通过交易界面的刷新按钮或默认 C 键重新生成尚未交易过的村民的交易；需要客户端与服务端同时安装 |
+| [Trade Cycling](https://modrinth.com/mod/trade-cycling) | [henkelmax](https://modrinth.com/user/henkelmax) | 1.0.23 | Both | Regenerates trades for villagers that have not been traded with, using the refresh button in the trading screen or the default C key; must be installed on both client and server |
 
-## 光影与渲染
+## Shaders and rendering
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Sodium](https://modrinth.com/mod/sodium) | [jellysquid3](https://modrinth.com/user/jellysquid3)、[IMS](https://modrinth.com/user/IMS)、[douira](https://modrinth.com/user/douira) | 0.8.13 | 仅客户端 | 渲染优化，提高帧率并降低帧时间波动；Iris 的必需前置 |
-| [Sodium Extra](https://modrinth.com/mod/sodium-extra) | [FlashyReese](https://modrinth.com/user/FlashyReese) | 0.9.5 | 仅客户端 | Sodium 的附加功能与渲染选项；按本包 Sodium 0.8.13 锁定兼容版本，避免破坏 Iris 的版本约束 |
-| [Reese's Sodium Options](https://modrinth.com/mod/reeses-sodium-options) | [FlashyReese](https://modrinth.com/user/FlashyReese) | 2.2.6 | 仅客户端 | 重排并改进 Sodium 的视频设置界面；与 Sodium 0.8.13 精确匹配 |
-| [Iris Shaders](https://modrinth.com/mod/iris) | [coderbot](https://modrinth.com/user/coderbot)、[IMS](https://modrinth.com/user/IMS) | 1.8.14-beta.1 | 仅客户端 | 光影包加载器，支持 OptiFine 风格光影 |
-| [Iris Veil Compat](https://modrinth.com/mod/iris-veil-compat) | [leon-o](https://modrinth.com/user/leon-o) | 0.4.0-alpha | 仅客户端 | 为使用 Veil 的模组（包括 Create Aeronautics）提供 Iris 光影兼容渲染 |
-| [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/iris-flw-compat) | [leon-o](https://modrinth.com/user/leon-o) | 2.4.0 | 仅客户端 | 启用光影时保留 Flywheel 的实例化渲染优化 |
+| [Sodium](https://modrinth.com/mod/sodium) | [jellysquid3](https://modrinth.com/user/jellysquid3), [IMS](https://modrinth.com/user/IMS), [douira](https://modrinth.com/user/douira) | 0.8.13 | Client only | Rendering optimization that improves frame rate and reduces frame-time variance; required prerequisite for Iris |
+| [Sodium Extra](https://modrinth.com/mod/sodium-extra) | [FlashyReese](https://modrinth.com/user/FlashyReese) | 0.9.5 | Client only | Additional Sodium features and rendering options; pinned to the build compatible with Sodium 0.8.13 in this pack so the Iris version constraint remains intact |
+| [Reese's Sodium Options](https://modrinth.com/mod/reeses-sodium-options) | [FlashyReese](https://modrinth.com/user/FlashyReese) | 2.2.6 | Client only | Reorganizes and improves Sodium's video settings screen; matches Sodium 0.8.13 exactly |
+| [Iris Shaders](https://modrinth.com/mod/iris) | [coderbot](https://modrinth.com/user/coderbot), [IMS](https://modrinth.com/user/IMS) | 1.8.14-beta.1 | Client only | Shader pack loader with OptiFine-style shader support |
+| [Iris Veil Compat](https://modrinth.com/mod/iris-veil-compat) | [leon-o](https://modrinth.com/user/leon-o) | 0.4.0-alpha | Client only | Iris shader compatibility rendering for Veil-based mods, including Create Aeronautics |
+| [Iris & Oculus Flywheel Compat](https://modrinth.com/mod/iris-flw-compat) | [leon-o](https://modrinth.com/user/leon-o) | 2.4.0 | Client only | Preserves Flywheel's instanced rendering optimization while shaders are enabled |
 
-## 客户端性能
+## Client performance
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [ImmediatelyFast](https://modrinth.com/mod/immediatelyfast) | [RaphiMC](https://modrinth.com/user/RaphiMC) | 1.6.16 | 仅客户端 | 优化 HUD、文本、物品栏等即时模式渲染 |
-| [Entity Culling](https://modrinth.com/mod/entityculling) | [tr7zw](https://modrinth.com/user/tr7zw) | 1.12.3 | 仅客户端 | 跳过被遮挡或不可见实体的渲染 |
-| [Dynamic FPS](https://modrinth.com/mod/dynamic-fps) | [juliand665](https://modrinth.com/user/juliand665) | 3.11.4 | 仅客户端 | 窗口失焦、空闲或使用电池时降低帧率 |
+| [ImmediatelyFast](https://modrinth.com/mod/immediatelyfast) | [RaphiMC](https://modrinth.com/user/RaphiMC) | 1.6.16 | Client only | Optimizes immediate-mode rendering for HUD, text, inventories, and similar elements |
+| [Entity Culling](https://modrinth.com/mod/entityculling) | [tr7zw](https://modrinth.com/user/tr7zw) | 1.12.3 | Client only | Skips rendering for occluded or otherwise invisible entities |
+| [Dynamic FPS](https://modrinth.com/mod/dynamic-fps) | [juliand665](https://modrinth.com/user/juliand665) | 3.11.4 | Client only | Lowers the frame rate when the window is unfocused, idle, or on battery power |
 
-## 内存与运行优化
+## Memory and runtime optimization
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [FerriteCore](https://modrinth.com/mod/ferrite-core) | [malte0811](https://modrinth.com/user/malte0811) | 7.0.3 | 双端 | 降低内存占用，客户端与服务端均生效 |
-| [ModernFix](https://modrinth.com/mod/modernfix) | [embeddedt](https://modrinth.com/user/embeddedt) | 5.29.2 | 双端 | 改善启动、内存与运行性能，并修复部分上游问题 |
-| [Saturn](https://modrinth.com/mod/saturn) | [AbdElAziz](https://modrinth.com/user/AbdElAziz) | 0.1.5 | 双端 | 降低内存占用与垃圾回收压力 |
-| [Lithium](https://modrinth.com/mod/lithium) | [jellysquid3](https://modrinth.com/user/jellysquid3)、[2No2Name](https://modrinth.com/user/2No2Name) | 0.15.4 | 双端 | 优化物理、生物 AI、方块刻与流体等游戏逻辑；双端安装同时覆盖单人内置服务端与专用服务端 |
+| [FerriteCore](https://modrinth.com/mod/ferrite-core) | [malte0811](https://modrinth.com/user/malte0811) | 7.0.3 | Both | Reduces memory usage, effective on both client and server |
+| [ModernFix](https://modrinth.com/mod/modernfix) | [embeddedt](https://modrinth.com/user/embeddedt) | 5.29.2 | Both | Improves startup, memory use, and runtime performance, and fixes several upstream issues |
+| [Saturn](https://modrinth.com/mod/saturn) | [AbdElAziz](https://modrinth.com/user/AbdElAziz) | 0.1.5 | Both | Reduces memory use and garbage-collection pressure |
+| [Lithium](https://modrinth.com/mod/lithium) | [jellysquid3](https://modrinth.com/user/jellysquid3), [2No2Name](https://modrinth.com/user/2No2Name) | 0.15.4 | Both | Optimizes game logic including physics, mob AI, block ticks, and fluids; installing it on both sides covers the integrated server in singleplayer as well as dedicated servers |
 
-## 服务端世界生成优化
+## Server world generation optimization
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Alternate Current](https://modrinth.com/mod/alternate-current) | [Space Walker](https://modrinth.com/user/Space%20Walker) | 1.9.0 | 仅服务端 | 优化红石粉更新逻辑，降低高频红石装置的服务端开销 |
-| [Noisium](https://modrinth.com/mod/noisium) | [Steveplays](https://modrinth.com/user/Steveplays) | 2.3.0 | 仅服务端 | 优化世界生成中的噪声计算，降低新区块生成开销 |
+| [Alternate Current](https://modrinth.com/mod/alternate-current) | [Space Walker](https://modrinth.com/user/Space%20Walker) | 1.9.0 | Server only | Optimizes redstone dust updates and lowers server overhead from high-frequency redstone contraptions |
+| [Noisium](https://modrinth.com/mod/noisium) | [Steveplays](https://modrinth.com/user/Steveplays) | 2.3.0 | Server only | Optimizes noise calculations during world generation and reduces the cost of generating new chunks |
 
-## 服务端管理与网络
+## Server management and networking
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Clumps](https://modrinth.com/mod/clumps) | [jaredlll08](https://modrinth.com/user/jaredlll08) | 19.0.0.1 | 仅服务端 | 合并经验球，减少实体与经验拾取处理开销 |
-| [Packet Fixer](https://modrinth.com/mod/packet-fixer) | [TonimatasDEV](https://modrinth.com/user/TonimatasDEV) | 3.3.1 | 双端 | 调整数据包、NBT 与超时相关限制，减少连接和同步问题 |
-| [Krypton Reno](https://modrinth.com/mod/krypton-fnp) | [4x](https://modrinth.com/user/4x) | 0.2.28.1 | 双端 | NeoForge 网络协议栈优化 |
-| [LuckPerms](https://modrinth.com/mod/luckperms) | [lucko](https://modrinth.com/user/lucko) | 5.4.150 | 仅服务端 | 基于权限节点与群组的权限管理；1.21.1 兼容构建的选择见下文 |
+| [Clumps](https://modrinth.com/mod/clumps) | [jaredlll08](https://modrinth.com/user/jaredlll08) | 19.0.0.1 | Server only | Groups experience orbs to reduce entity and experience-pickup processing overhead |
+| [Packet Fixer](https://modrinth.com/mod/packet-fixer) | [TonimatasDEV](https://modrinth.com/user/TonimatasDEV) | 3.3.1 | Both | Adjusts packet, NBT, and timeout-related limits to reduce connection and synchronization issues |
+| [Krypton Reno](https://modrinth.com/mod/krypton-fnp) | [4x](https://modrinth.com/user/4x) | 0.2.28.1 | Both | NeoForge network stack optimization |
+| [LuckPerms](https://modrinth.com/mod/luckperms) | [lucko](https://modrinth.com/user/lucko) | 5.4.150 | Server only | Permission management using nodes and groups; see below for why this 1.21.1-compatible build is pinned |
 
-## 通信与聊天
+## Communication and chat
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat) | [henkelmax](https://modrinth.com/user/henkelmax)、[BreadLoaf](https://modrinth.com/user/BreadLoaf)、[Stridey](https://modrinth.com/user/Stridey) | 2.6.22 | 双端 | 近距离语音聊天；服务端默认使用 UDP `24454` |
-| [No Chat Reports](https://modrinth.com/mod/no-chat-reports) | [Aizistral](https://modrinth.com/user/Aizistral)、[robotkoer](https://modrinth.com/user/robotkoer) | 2.9.1 | 双端 | 移除聊天消息签名并提供聊天举报控制选项；本包双端安装 |
+| [Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat) | [henkelmax](https://modrinth.com/user/henkelmax), [BreadLoaf](https://modrinth.com/user/BreadLoaf), [Stridey](https://modrinth.com/user/Stridey) | 2.6.22 | Both | Proximity voice chat; the server listens on UDP `24454` by default |
+| [No Chat Reports](https://modrinth.com/mod/no-chat-reports) | [Aizistral](https://modrinth.com/user/Aizistral), [robotkoer](https://modrinth.com/user/robotkoer) | 2.9.1 | Both | Removes chat message signatures and provides chat-reporting controls; installed on both sides in this pack |
 
-## 界面、信息与外观
+## UI, information, and cosmetics
 
-| 模组 | 作者 | 版本 | 安装侧 | 说明 |
+| Mod | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- |
-| [Jade](https://modrinth.com/mod/jade) | [Snownee](https://modrinth.com/user/Snownee) | 15.10.6 | 双端 | 方块与实体信息 HUD；服务端安装后显示容器库存、酿造台燃料和蜂箱蜜蜂数量等数据 |
-| [Jade Addons](https://modrinth.com/mod/jade-addons-forge) | [Snownee](https://modrinth.com/user/Snownee) | 6.1.2 | 双端 | Jade 的模组联动扩展；本包使用其 Create 信息与提示支持 |
-| [Jade Sable Compat](https://modrinth.com/mod/jade-sable-compat) | [Maks-gaming](https://modrinth.com/user/Maks-gaming) | 1.3.0 | 仅客户端 | 修正 Jade 在 Sable 子世界与移动结构中的目标方块识别和提示框显示 |
-| [REI](https://modrinth.com/mod/rei) | [shedaniel](https://modrinth.com/user/shedaniel) | 16.0.799 | 仅客户端 | 配方与物品用途查询界面，使用 R/U 等快捷键 |
-| [REI Create Integration Fix (RCIF)](https://modrinth.com/mod/rei-create-integration-fix) | [Peperehobbits](https://github.com/Peperehobbits) | 1.2.1 | 双端 | 恢复 REI 对 Create 配方的读取；按项目元数据双端安装，REI 本体仅客户端 |
-| [Advancements Reloaded](https://modrinth.com/mod/advancements-reloaded) | [42atomys](https://modrinth.com/user/42atomys) | 0.6.1 | 仅客户端 | 改进进度界面的分类、搜索、置顶与进度树显示；AdvancementInfo 的续作，要求 Cloth Config API |
-| [AppleSkin](https://modrinth.com/mod/appleskin) | [squeek502](https://modrinth.com/user/squeek502) | 3.0.9 | 双端 | 显示饥饿值、饱和度与食物恢复量；服务端安装后饱和度与消耗数据完整 |
-| [Detail Armor Bar Reconstructed](https://modrinth.com/mod/detail-armor-bar-reconstructed) | [Coredex](https://modrinth.com/user/Coredex) | 5.0.2 | 仅客户端 | 在盔甲栏 HUD 显示耐久、附魔保护等详细信息；Detail Armor Bar 的 NeoForge 维护分支 |
-| [Model Gap Fix](https://modrinth.com/mod/modelfix) | [MehVahdJukaar](https://modrinth.com/user/MehVahdJukaar) | 1.10 | 仅客户端 | 修复 MC-73186 引起的方块与物品模型缝隙 |
-| [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair) | [Crendgrim](https://modrinth.com/user/Crendgrim) | 9.11 | 仅客户端 | 根据当前指向的目标切换准星样式，并在没有可交互目标时隐藏准星；NeoForge JAR 内已包含运行库与 API |
-| [Inventory Profiles Next](https://modrinth.com/mod/inventory-profiles-next) | [blackd](https://modrinth.com/user/blackd) | 2.2.5 | 仅客户端 | 提供物品栏整理、自动补货与按条件切换库存配置等客户端功能；需要 libIPN 6.6.3 与 Kotlin for Forge 5.14.0 |
-| [Xaero's Minimap](https://modrinth.com/mod/xaeros-minimap) | [thexaero](https://modrinth.com/user/thexaero) | 26.6.0 | 双端 | 方块风格小地图，显示周围实体、路径点与洞穴模式；与 World Map 联用时共享地图纹理 |
-| [Xaero's World Map](https://modrinth.com/mod/xaeros-world-map) | [thexaero](https://modrinth.com/user/thexaero) | 1.47.0 | 双端 | 全屏自动绘制世界地图，支持缩放、路径点与 Xaero's Minimap 联动；默认按 M 打开 |
-| [3D Skin Layers](https://modrinth.com/mod/3dskinlayers) | [tr7zw](https://modrinth.com/user/tr7zw) | 1.12.0 | 仅客户端 | 以立体层渲染玩家皮肤外层 |
-| [CustomSkinLoader](https://modrinth.com/mod/customskinloader) | [xfl03](https://modrinth.com/user/xfl03)、[ZekerZhayard](https://modrinth.com/user/zekerzhayard) | 15.2-Universal | 仅客户端 | 从在线皮肤 API 或本地文件加载皮肤、披风与鞘翅纹理；Universal 引导 JAR，运行时加载内置的 Common 15.2 |
+| [Jade](https://modrinth.com/mod/jade) | [Snownee](https://modrinth.com/user/Snownee) | 15.10.6 | Both | Block and entity information HUD; the server-side copy supplies data such as container inventories, brewing stand fuel, and bee counts |
+| [Jade Addons](https://modrinth.com/mod/jade-addons-forge) | [Snownee](https://modrinth.com/user/Snownee) | 6.1.2 | Both | Mod integration add-ons for Jade; this pack uses its Create information and tooltip support |
+| [Jade Sable Compat](https://modrinth.com/mod/jade-sable-compat) | [Maks-gaming](https://modrinth.com/user/Maks-gaming) | 1.3.0 | Client only | Fixes Jade's target-block detection and tooltip display on Sable sub-levels and moving structures |
+| [REI](https://modrinth.com/mod/rei) | [shedaniel](https://modrinth.com/user/shedaniel) | 16.0.799 | Client only | Recipe and item-use viewer using shortcuts such as R and U |
+| [REI Create Integration Fix (RCIF)](https://modrinth.com/mod/rei-create-integration-fix) | [Peperehobbits](https://github.com/Peperehobbits) | 1.2.1 | Both | Restores REI's ability to read Create recipes; installed on both sides per project metadata, while REI itself is client-only |
+| [Advancements Reloaded](https://modrinth.com/mod/advancements-reloaded) | [42atomys](https://modrinth.com/user/42atomys) | 0.6.1 | Client only | Improves advancement categories, search, pinning, and progress-tree display; successor to AdvancementInfo and requires Cloth Config API |
+| [AppleSkin](https://modrinth.com/mod/appleskin) | [squeek502](https://modrinth.com/user/squeek502) | 3.0.9 | Both | Displays hunger, saturation, and food restoration values; the server-side copy supplies complete saturation and exhaustion data |
+| [Detail Armor Bar Reconstructed](https://modrinth.com/mod/detail-armor-bar-reconstructed) | [Coredex](https://modrinth.com/user/Coredex) | 5.0.2 | Client only | Shows durability, enchantment protection, and other details in the armor bar HUD; NeoForge continuation of Detail Armor Bar |
+| [Model Gap Fix](https://modrinth.com/mod/modelfix) | [MehVahdJukaar](https://modrinth.com/user/MehVahdJukaar) | 1.10 | Client only | Fixes gaps in block and item models caused by MC-73186 |
+| [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair) | [Crendgrim](https://modrinth.com/user/Crendgrim) | 9.11 | Client only | Changes the crosshair based on the current target and hides it when no interactable target is present; the NeoForge JAR includes its runtime libraries and API |
+| [Inventory Profiles Next](https://modrinth.com/mod/inventory-profiles-next) | [blackd](https://modrinth.com/user/blackd) | 2.2.5 | Client only | Client-side inventory sorting, auto-refill, and conditional profile switching; requires libIPN 6.6.3 and Kotlin for Forge 5.14.0 |
+| [Xaero's Minimap](https://modrinth.com/mod/xaeros-minimap) | [thexaero](https://modrinth.com/user/thexaero) | 26.6.0 | Both | Block-style minimap showing nearby entities, waypoints, and cave mode; shares map textures with World Map |
+| [Xaero's World Map](https://modrinth.com/mod/xaeros-world-map) | [thexaero](https://modrinth.com/user/thexaero) | 1.47.0 | Both | Full-screen automatically drawn world map with zoom, waypoints, and Xaero's Minimap integration; opens with M by default |
+| [3D Skin Layers](https://modrinth.com/mod/3dskinlayers) | [tr7zw](https://modrinth.com/user/tr7zw) | 1.12.0 | Client only | Renders the outer player skin layer as a 3D layer |
+| [CustomSkinLoader](https://modrinth.com/mod/customskinloader) | [xfl03](https://modrinth.com/user/xfl03), [ZekerZhayard](https://modrinth.com/user/zekerzhayard) | 15.2-Universal | Client only | Loads skin, cape, and elytra textures from online skin APIs or local files; the Universal bootstrap JAR loads the bundled Common 15.2 at runtime |
 
-## 资源包与本地化
+## Resource packs and localization
 
-| 项目 | 类型 | 作者 | 版本 | 安装侧 | 说明 |
+| Project | Type | Author | Version | Side | Description |
 | --- | --- | --- | --- | --- | --- |
-| [Resourcify](https://modrinth.com/mod/resourcify) | 模组 | [DeDiamondPro](https://modrinth.com/user/DeDiamondPro) | 1.8.10 | 仅客户端 | 游戏内浏览、下载并应用资源包，支持通过 Modrinth 管理资源包；依赖 Kotlin for Forge 5.14.0 |
-| [Translations for Sodium](https://modrinth.com/resourcepack/translations-for-sodium) | 资源包 | [robotkoer](https://modrinth.com/user/robotkoer)、[FlashyReese](https://modrinth.com/user/FlashyReese) | 9.6.0 | 仅客户端 | Sodium 界面与设置的简体中文翻译；安装为 `resourcepacks/SodiumTranslations.zip`，不会被自动启用，需在游戏内手动选择 |
+| [Resourcify](https://modrinth.com/mod/resourcify) | Mod | [DeDiamondPro](https://modrinth.com/user/DeDiamondPro) | 1.8.10 | Client only | Browses, downloads, and applies resource packs in game, including Modrinth resource pack management; requires Kotlin for Forge 5.14.0 |
+| [Translations for Sodium](https://modrinth.com/resourcepack/translations-for-sodium) | Resource pack | [robotkoer](https://modrinth.com/user/robotkoer), [FlashyReese](https://modrinth.com/user/FlashyReese) | 9.6.0 | Client only | Simplified Chinese translations for Sodium's interface and settings; installed as `resourcepacks/SodiumTranslations.zip` and not enabled automatically, so select it manually in game |
 
-## 版本与兼容性说明
+## Version and compatibility notes
 
-- **Resourcify 1.8.10 与 Kotlin for Forge 5.14.0。** Resourcify 的 Modrinth 元数据将其标记为仅客户端，并将 Kotlin for Forge 列为必需前置；packwiz 已随 Resourcify 自动锁定该前置。两者只进入客户端包，服务端无需安装。
-- **Dynamic Crosshair 9.11、Inventory Profiles Next 2.2.5 与 libIPN 6.6.3。** 三者均为仅客户端模组。Dynamic Crosshair 的 NeoForge JAR 自带 `dynamiccrosshair-api` 与 `libbamboo`，其 `neoforge.mods.toml` 没有必需依赖，因此不安装 Fabric API 或 Connector；Modrinth 上该 NeoForge 版本列出的 Fabric API 依赖属于跨加载器元数据，不适用于纯 NeoForge 环境。项目说明提示 Dynamic Crosshair 可能与 ImmediatelyFast 出现问题，本包已包含 ImmediatelyFast 1.6.16，需在客户端实机检查准星与 HUD 渲染。依赖 YetAnotherConfigLib 的游戏内配置界面未安装，Cloth Config 不能替代；不安装 YACL 不影响模组本体加载。
-- **Inventory Profiles Next 2.2.5 的前置。** JAR 元数据要求 libIPN `[6.6.3,6.7)` 与 Kotlin for Forge 加载器 `>=5.7`；本包固定 libIPN 6.6.3 与 Kotlin for Forge 5.14.0，均满足要求。Fabric 侧 2.2.6 不是 NeoForge 构建，因此当前锁定 NeoForge 2.2.5。Inventory Profiles Next、libIPN 与 Kotlin for Forge 只进入客户端包。
-- **Advancements Reloaded 0.6.1。** 该版本的 NeoForge JAR 要求 Cloth Config API `[15.0.0,)`，本包已有 15.0.166，满足要求；项目环境标记为仅客户端，因此只进入客户端包。Advancements Reloaded 的 1.21.1 NeoForge 构建目前均为 beta，本包锁定其中最新的 0.6.1；升级前需重新检查对 Cloth Config 的版本约束。
-- **Liteminer 4.8.0、Amber 11.7.1 与 Konfig 0.10.3。** Liteminer 4.8.0 的 JAR 元数据要求 NeoForge `>=21.1.62`、Amber `[11.7.1+1.21.1,12.0.0)` 与 Konfig `[0.10.3+1.21.1,)`，本包使用 NeoForge 21.1.269、Amber 11.7.1 与 Konfig 0.10.3，均满足并由 packwiz 自动锁定。项目页正文仍提到 Architectury API 与 Forge Config API Port，但这两个 4.8.0 构建的实际 JAR 与 Modrinth 依赖均不再要求它们；本包现有 Architectury API 仅作为 REI 的客户端前置。Liteminer 为双端功能模组，因此进入两侧导出包。
-- **LiteminerConfig+ 未包含。** `LiteminerConfig+` 在 Modrinth 上的全部 21 个版本均为 Fabric 构建，最新 1.21.1 版本仍依赖 Fabric API，没有 NeoForge 构建，无法加入当前 NeoForge 包。Liteminer 4.8.0 自身已包含基于 Konfig 的客户端配置类与设置界面入口，且已随包安装 Amber 与 Konfig；不再为了一个仅 Fabric 的附加配置模组引入 Connector 与 Fabric API 兼容层。
-- **Trade Cycling 1.0.23。** 项目元数据与 JAR 均要求客户端和服务端同时安装，本包按双端配置；它没有必需前置，Modrinth 上列出的 Visible Traders 是可选联动，未包含。不要只更新一侧，否则连接时会出现模组缺失或版本不一致。默认刷新快捷键为 C，可在游戏内按键设置中修改。
-- **Translations for Sodium 9.6.0 是资源包而非模组。** 它依赖 Sodium（已在包内），项目环境标记为仅客户端。packwiz 将其安装到 `resourcepacks/SodiumTranslations.zip`，但不会修改 `options.txt` 或自动启用它；请在游戏内“选项 → 资源包”中启用。未启用时不影响游戏启动与其他模组，Sodium 界面仍为英文。
-- **Create Aeronautics 1.3.3** 的发布物已包含 Aeronautics、Offroad 与 Simulated；依赖 Create 6.0.10 与 Sable 2.0.x。
-- **渲染栈由多个相互约束的版本组成。** Create Aeronautics 1.3.3 要求 Sable 2.0.x。Sable 2.0.7 要求 Sodium `>=0.8.14-beta.3`，而 Iris 1.8.14-beta.1 依赖 Sodium 0.8.13，因此当前锁定 Sable 2.0.6 与 Sodium 0.8.13。Iris Veil Compat 0.4.0-alpha 的说明列出的组合为 Sodium 0.8.13、Sable 2.0.6、Iris 1.8.14-beta.1、Flywheel 1.0.6 与 Iris & Oculus Flywheel Compat 2.4.0。Sodium Extra 0.9.5 与 Reese's Sodium Options 2.2.6 的 JAR 均要求 Sodium 精确匹配 `0.8.13+mc1.21.1`；Sodium Extra 0.9.6、0.9.7 分别要求 Sodium `>=0.8.14`、`>=0.8.15`，Reese's Sodium Options 2.2.7 及之后的 1.21.1 版本同样要求 `>=0.8.14`，因此未选用。更新上述任一渲染组件时需作为一组评估并重新构建。
-- **Create × Farmer's Delight 联动未包含。** 当前仅有 Farmer's Delight 本体，未包含 Create: Central Kitchen、Create: Dragons Plus 或其他 Create × Farmer's Delight 联动模组。
-- **Sophisticated Backpacks 3.26.30 与 Sophisticated Core 1.5.56。** 背包的唯一必需前置是 Sophisticated Core，两者均要求 NeoForge `>=21.1.229` 与 Minecraft 1.21.1，当前 NeoForge 21.1.269 满足要求。Core 内置可选的 Create 兼容 Mixin，仅在检测到 Create 时启用。Modrinth 上列出的可选依赖 Curios API、JEI、Sawmill、Chipped、Crafting Tweaks、Item Borders 与 TrashSlot 均未安装；本包使用 REI 替代 JEI，Curios 槽位联动需另行添加 Curios API。
-- **REI 的兼容范围。** Create 配方通过 RCIF 接入 REI。Farmer's Delight 1.3.4 的配方集成面向 EMI 与 JEI，REI 16.0.799 不识别其自定义烹饪锅与砧板配方；截至 2026-12-30，未在 Modrinth 找到对应的 Farmer's Delight REI 插件。Jade 的 3/4 配方查看热键需要 JEI；本包使用 REI 的 R/U 键查看配方与用途。
-- **安装侧依据。** Alternate Current、Noisium 与 LuckPerms 的项目元数据标明客户端不受支持，仅进入服务端包；Clumps 为可选双端模组，因经验合并仅在服务端生效而仅放入服务端包。Lithium 在双端均有效，客户端侧用于单人游戏内置服务端。Architectury API 与 Cloth Config API 在本包中只服务于客户端 REI 与客户端配置。RCIF 的项目元数据要求双端安装，因此服务端包包含 RCIF、不包含 REI 本体。
-- **Xaero 地图模组。** Xaero's Minimap 26.6.0 与 Xaero's World Map 1.47.0 的主体功能在客户端运行；服务端安装用于世界识别、服务端配置档及基于 LuckPerms 等权限系统的使用控制，因此本包按双端安装。两者相互联动且均无必需前置；Modrinth 上的可选依赖 Open Parties and Claims 不包含在本包中。
-- **Simple Voice Chat 2.6.22。** 当前 1.21.1 NeoForge 版本中选用的稳定版；2.6.28 为 beta。客户端与服务端均需安装，服务端默认监听 UDP `24454`。
-- **LuckPerms 5.4.150 的 1.21.1 兼容选择。** 5.4.140-neoforge 在 NeoForge 1.21.1 上存在玩家数据加载失败问题，入服时会返回 `Invalid player data`；上游问题 `LuckPerms/LuckPerms#4259` 中，维护者更新了构建的版本标记，并有用户报告 5.4.150-neoforge 可正常入服。该构建在 Modrinth 上标记的 Minecraft 版本为 1.21.4，因此未出现在 1.21.1 的默认筛选结果中；本包显式锁定它。5.4.158 与 5.5.x 的 1.21.1 兼容性更差，不应直接替换；升级前需回归玩家入服、权限检查与命令上下文。
-- **No Chat Reports 2.9.1。** 双端安装，移除聊天消息签名并关闭客户端聊天举报相关功能；配置文件位于 `config/NoChatReports/`。
-- **CustomSkinLoader 15.2-Universal（0.3.0 沿用）与 3D Skin Layers。** CustomSkinLoader 已包含在 0.2.0 中，0.3.0 沿用同一锁定版本，不重复添加。其 Universal JAR 是适用于 Forge、NeoForge、Fabric 与 Quilt 的通用引导包，运行时加载内置的 `CustomSkinLoader-Common.jar`；NeoForge 元数据版本为 15.2，要求 NeoForge `>=20.5`、Minecraft `>=1.20.5`。3D Skin Layers 的兼容表将 CustomSkinLoader 标为部分支持，并指向兼容桥接模组 [SkinLayers3D-CustomSkinLoader-Bridge](https://modrinth.com/mod/skinlayers3d-customskinloader-bridge)；该桥接模组目前只提供 Minecraft 1.21.4 与 1.21.5 构建，项目说明称相关冲突自 1.21.4 起出现，1.21.1 没有对应构建，因此本包不包含该桥接模组。两者在 1.21.1 上同时启用时的渲染表现尚未经过运行时验证，需按安装检查清单确认。
-- **不包含光影包。** 客户端包含 Sodium、Sodium Extra、Reese's Sodium Options、Iris 及两个兼容模组；光影包需另行放入实例的 `shaderpacks/` 目录。Sodium Extra 的可选 Greenlight 未安装，Reese's Sodium Options 的可选 Controlify 未安装；不兼容的 Sodium Options API 不在包内。
+- **Resourcify 1.8.10 and Kotlin for Forge 5.14.0.** Resourcify's Modrinth metadata marks it as client-only and lists Kotlin for Forge as a required prerequisite; packwiz pinned that prerequisite automatically with Resourcify. Both enter only the client package, and the server does not need either.
+- **Dynamic Crosshair 9.11, Inventory Profiles Next 2.2.5, and libIPN 6.6.3.** All three are client-only mods. The Dynamic Crosshair NeoForge JAR includes `dynamiccrosshair-api` and `libbamboo`, and its `neoforge.mods.toml` has no required dependencies, so neither Fabric API nor Connector is installed. The Fabric API dependency listed for this NeoForge version on Modrinth is cross-loader metadata and does not apply to a pure NeoForge environment. The project description warns that Dynamic Crosshair may have issues with ImmediatelyFast; this pack includes ImmediatelyFast 1.6.16, so crosshair and HUD rendering need an in-game client check. The in-game configuration screen that depends on YetAnotherConfigLib is not included, and Cloth Config is not a substitute; omitting YACL does not prevent the mod itself from loading.
+- **Inventory Profiles Next 2.2.5 prerequisites.** Its JAR metadata requires libIPN `[6.6.3,6.7)` and Kotlin for Forge loader `>=5.7`; this pack pins libIPN 6.6.3 and Kotlin for Forge 5.14.0, both of which satisfy the requirements. Fabric 2.2.6 is not a NeoForge build, so the current pin is NeoForge 2.2.5. Inventory Profiles Next, libIPN, and Kotlin for Forge enter only the client package.
+- **Advancements Reloaded 0.6.1.** The NeoForge JAR for this version requires Cloth Config API `[15.0.0,)`, satisfied by the bundled 15.0.166; the project marks it client-only, so it enters only the client package. All current 1.21.1 NeoForge builds of Advancements Reloaded are beta; this pack pins the latest, 0.6.1. Recheck the Cloth Config constraint before upgrading.
+- **Liteminer 4.8.0, Amber 11.7.1, and Konfig 0.10.3.** Liteminer 4.8.0's JAR metadata requires NeoForge `>=21.1.62`, Amber `[11.7.1+1.21.1,12.0.0)`, and Konfig `[0.10.3+1.21.1,)`. The pack uses NeoForge 21.1.269, Amber 11.7.1, and Konfig 0.10.3, all of which satisfy the constraints and were pinned automatically by packwiz. The project page still mentions Architectury API and Forge Config API Port, but the actual 4.8.0 JAR and Modrinth dependencies no longer require either. The Architectury API in this pack exists only as a client-side REI prerequisite. Liteminer is a both-side gameplay mod, so it enters both export packages.
+- **LiteminerConfig+ is not included.** All 21 Modrinth versions of `LiteminerConfig+` are Fabric builds, and the latest 1.21.1 version still depends on Fabric API; no NeoForge build exists, so it cannot be added to this NeoForge pack. Liteminer 4.8.0 already includes a Konfig-based client configuration class and settings-screen entry, and Amber and Konfig are installed with it. A Fabric-only add-on configuration mod is not worth introducing Connector and a Fabric API compatibility layer.
+- **Trade Cycling 1.0.23.** Both project metadata and the JAR require installation on client and server, so this pack configures it on both sides. It has no required prerequisites; Visible Traders, listed on Modrinth, is an optional integration and is not included. Do not update only one side, or the connection will fail with missing mods or mismatched versions. The default refresh shortcut is C and can be changed in the in-game key bindings.
+- **Translations for Sodium 9.6.0 is a resource pack, not a mod.** It depends on Sodium, which is already in the pack, and the project marks it as client-only. packwiz installs it as `resourcepacks/SodiumTranslations.zip` but does not modify `options.txt` or enable it automatically; enable it in **Options → Resource Packs** in game. If disabled, game startup and other mods are unaffected, and Sodium's interface remains in English.
+- **Create Aeronautics 1.3.3** bundles Aeronautics, Offroad, and Simulated in its distribution; it requires Create 6.0.10 and Sable 2.0.x.
+- **The rendering stack is constrained by several interdependent versions.** Create Aeronautics 1.3.3 requires Sable 2.0.x. Sable 2.0.7 requires Sodium `>=0.8.14-beta.3`, while Iris 1.8.14-beta.1 depends on Sodium 0.8.13, so the current pins are Sable 2.0.6 and Sodium 0.8.13. Iris Veil Compat 0.4.0-alpha lists Sodium 0.8.13, Sable 2.0.6, Iris 1.8.14-beta.1, Flywheel 1.0.6, and Iris & Oculus Flywheel Compat 2.4.0 as its tested combination. The Sodium Extra 0.9.5 and Reese's Sodium Options 2.2.6 JARs both require an exact Sodium `0.8.13+mc1.21.1` match; Sodium Extra 0.9.6 and 0.9.7 require Sodium `>=0.8.14` and `>=0.8.15` respectively, and Reese's Sodium Options 2.2.7 and later 1.21.1 versions also require `>=0.8.14`, so they were not selected. Updating any of these rendering components requires evaluating the whole group and rebuilding.
+- **No Create × Farmer's Delight integration is included.** Only Farmer's Delight itself is included; Create: Central Kitchen, Create: Dragons Plus, and other Create × Farmer's Delight integration mods are not included.
+- **Sophisticated Backpacks 3.26.30 and Sophisticated Core 1.5.56.** Sophisticated Core is the backpack's only required prerequisite. Both require NeoForge `>=21.1.229` and Minecraft 1.21.1, satisfied by the current NeoForge 21.1.269. Core includes optional Create compatibility mixins that activate only when Create is detected. None of the optional Modrinth dependencies are installed: Curios API, JEI, Sawmill, Chipped, Crafting Tweaks, Item Borders, or TrashSlot. This pack uses REI instead of JEI; Curios slot integration would require adding Curios API separately.
+- **REI compatibility scope.** Create recipes are exposed through RCIF. Farmer's Delight 1.3.4 integrates its recipes with EMI and JEI; REI 16.0.799 does not recognize its custom cooking-pot or cutting-board recipes. As of 2026-12-30, no corresponding Farmer's Delight REI plugin was found on Modrinth. Jade's 3/4 recipe-viewing hotkeys require JEI; this pack uses REI's R/U keys to view recipes and uses.
+- **Basis for installation sides.** Alternate Current, Noisium, and LuckPerms mark the client as unsupported in their project metadata and enter only the server package. Clumps is an optional both-side mod, but since experience merging only has an effect on the server, it is placed only in the server package. Lithium is effective on both sides; the client copy improves the integrated server in singleplayer. Architectury API and Cloth Config API serve only the client-side REI and client configuration in this pack. RCIF's project metadata requires installation on both sides, so the server package contains RCIF but not REI itself.
+- **Xaero's map mods.** The core functionality of Xaero's Minimap 26.6.0 and Xaero's World Map 1.47.0 runs on the client. Server-side installation provides world identification, server profiles, and usage controls backed by permission systems such as LuckPerms, so this pack installs them on both sides. They integrate with each other and have no required prerequisites; the optional Modrinth dependency Open Parties and Claims is not included.
+- **Simple Voice Chat 2.6.22.** This is the stable release selected among current 1.21.1 NeoForge versions; 2.6.28 is beta. It must be installed on both client and server, and the server listens on UDP `24454` by default.
+- **LuckPerms 5.4.150 as the 1.21.1-compatible choice.** 5.4.140-neoforge has a player-data loading failure on NeoForge 1.21.1 and returns `Invalid player data` when a player joins. In upstream issue `LuckPerms/LuckPerms#4259`, maintainers updated the build's version metadata, and users reported that 5.4.150-neoforge allows normal joining. Modrinth labels that build for Minecraft 1.21.4, so it does not appear in the default 1.21.1 filtered results; this pack pins it explicitly. 5.4.158 and 5.5.x are less compatible with 1.21.1 and should not be substituted directly; regression-test player login, permission checks, and command contexts before upgrading.
+- **No Chat Reports 2.9.1.** Installed on both sides; it removes chat message signatures and disables client chat-reporting functionality. Configuration files are under `config/NoChatReports/`.
+- **CustomSkinLoader 15.2-Universal (retained from 0.3.0) and 3D Skin Layers.** CustomSkinLoader has been included since 0.2.0, and 0.3.0 retained the same pinned version without adding it twice. Its Universal JAR is a universal bootstrap for Forge, NeoForge, Fabric, and Quilt that loads the embedded `CustomSkinLoader-Common.jar` at runtime; the NeoForge metadata version is 15.2 and requires NeoForge `>=20.5` and Minecraft `>=1.20.5`. The 3D Skin Layers compatibility table marks CustomSkinLoader as partially supported and points to the [SkinLayers3D-CustomSkinLoader-Bridge](https://modrinth.com/mod/skinlayers3d-customskinloader-bridge). That bridge currently provides only Minecraft 1.21.4 and 1.21.5 builds, and its project description says the conflict appeared in 1.21.4; no 1.21.1 build exists, so this pack does not include the bridge. Rendering when both are enabled on 1.21.1 has not been runtime-verified and needs confirmation through the installation checklist.
+- **No shader packs are bundled.** The client includes Sodium, Sodium Extra, Reese's Sodium Options, Iris, and two compatibility mods; shader packs must be placed separately in the instance's `shaderpacks/` directory. Sodium Extra's optional Greenlight and Reese's Sodium Options' optional Controlify are not installed; the incompatible Sodium Options API is not in the pack.
 
-版本与依赖信息取自 Modrinth 项目元数据（整理日期 2026-12-30）。`0.3.1` 是品牌资产补丁版本，模组与资源包清单与 `0.3.0` 相同；该版本的元数据与导出包已通过本地静态校验，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth，未单独部署到托管服务器。`0.3.0` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成升级与启动，28 个服务端模组、LuckPerms 5.4.150 权限处理器、Hard 难度与离线验证模式均已确认。完整客户端、渲染、语音与游戏流程仍待按 [安装与启动检查](docs/installation.md#启动检查) 验证。
+Version and dependency information comes from Modrinth project metadata (collected 2026-12-30). `0.3.1` is the branding patch, with the same mod and resource pack set as `0.3.0`; its metadata and export packages pass local static validation, and the release workflow rebuilds the same set of artifacts and uploads the universal `.mrpack` to Modrinth. It is not separately deployed to Modrinth Hosting. `0.3.0` has been upgraded and started on a Modrinth Hosting NeoForge 1.21.1 dedicated server, where 28 server mods, the LuckPerms 5.4.150 permission handler, Hard difficulty, and offline authentication mode were confirmed. Full client, rendering, voice, and gameplay flows still require verification through the [Startup checklist](docs/installation.md#startup-checklist).
 
 ---
 
-分类与表格格式参考 Fabulously Optimized 的 [Included mods](https://wiki.download.fo/included-mods)。
+The category layout and table format are based on Fabulously Optimized's [Included mods](https://wiki.download.fo/included-mods).
