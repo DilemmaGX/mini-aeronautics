@@ -1,12 +1,12 @@
 name = "mini-aeronautics"
 author = "mini-aeronautics"
-version = "0.1.0"
+version = "0.1.1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "7d8e508d0ef93d8957018e3858219c05b934a11adcd7f24ae24ab1023961d02d"
+hash = "e924f60d871d427b5b6dab6cf28474b592afceb300d4be56dcb0977cccf4eae2"
 
 [versions]
 minecraft = "1.21.1"

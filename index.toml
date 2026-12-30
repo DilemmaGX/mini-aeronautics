@@ -117,7 +117,7 @@ metafile = true
 
 [[files]]
 file = "mods/luckperms.pw.toml"
-hash = "fd0a3dadbf8bff93d2424d11c17872a983f3bb04db749510953c87c718bbd32a"
+hash = "2531d4fdf78d16e5d3c8c75bdc9b044eb236e830a3f9c3e2fe1be1352e5ea18d"
 metafile = true
 
 [[files]]

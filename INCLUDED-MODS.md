@@ -1,6 +1,6 @@
 # 包含的模组
 
-> **mini-aeronautics 0.1.0** · Minecraft 1.21.1 · NeoForge 21.1.269
+> **mini-aeronautics 0.1.1** · Minecraft 1.21.1 · NeoForge 21.1.269
 
 本表列出当前版本锁定的 **39** 个模组，按主要用途分组。名称链接到 Modrinth 项目页，作者链接到对应的 Modrinth 用户页（RCIF 作者链接到 GitHub）；完整版本号、下载地址与哈希见 [`mods/`](mods/) 下的 `.pw.toml` 文件。
 
@@ -71,7 +71,7 @@
 | [Clumps](https://modrinth.com/mod/clumps) | [jaredlll08](https://modrinth.com/user/jaredlll08) | 19.0.0.1 | 仅服务端 | 合并经验球，减少实体与经验拾取处理开销 |
 | [Packet Fixer](https://modrinth.com/mod/packet-fixer) | [TonimatasDEV](https://modrinth.com/user/TonimatasDEV) | 3.3.1 | 双端 | 调整数据包、NBT 与超时相关限制，减少连接和同步问题 |
 | [Krypton Reno](https://modrinth.com/mod/krypton-fnp) | [4x](https://modrinth.com/user/4x) | 0.2.28.1 | 双端 | NeoForge 网络协议栈优化 |
-| [LuckPerms](https://modrinth.com/mod/luckperms) | [lucko](https://modrinth.com/user/lucko) | 5.4.140 | 仅服务端 | 基于权限节点与群组的权限管理 |
+| [LuckPerms](https://modrinth.com/mod/luckperms) | [lucko](https://modrinth.com/user/lucko) | 5.4.150 | 仅服务端 | 基于权限节点与群组的权限管理；1.21.1 兼容构建的选择见下文 |
 
 ## 通信与聊天
 
@@ -107,11 +107,12 @@
 - **安装侧依据。** Alternate Current、Noisium 与 LuckPerms 的项目元数据标明客户端不受支持，仅进入服务端包；Clumps 为可选双端模组，因经验合并仅在服务端生效而仅放入服务端包。Lithium 在双端均有效，客户端侧用于单人游戏内置服务端。Architectury API 与 Cloth Config API 在本包中只服务于客户端 REI 与客户端配置。RCIF 的项目元数据要求双端安装，因此服务端包包含 RCIF、不包含 REI 本体。
 - **Xaero 地图模组。** Xaero's Minimap 26.6.0 与 Xaero's World Map 1.47.0 的主体功能在客户端运行；服务端安装用于世界识别、服务端配置档及基于 LuckPerms 等权限系统的使用控制，因此本包按双端安装。两者相互联动且均无必需前置；Modrinth 上的可选依赖 Open Parties and Claims 不包含在本包中。
 - **Simple Voice Chat 2.6.22。** 当前 1.21.1 NeoForge 版本中选用的稳定版；2.6.28 为 beta。客户端与服务端均需安装，服务端默认监听 UDP `24454`。
+- **LuckPerms 5.4.150 的 1.21.1 兼容选择。** 5.4.140-neoforge 在 NeoForge 1.21.1 上存在玩家数据加载失败问题，入服时会返回 `Invalid player data`；上游问题 `LuckPerms/LuckPerms#4259` 中，维护者更新了构建的版本标记，并有用户报告 5.4.150-neoforge 可正常入服。该构建在 Modrinth 上标记的 Minecraft 版本为 1.21.4，因此未出现在 1.21.1 的默认筛选结果中；本包显式锁定它。5.4.158 与 5.5.x 的 1.21.1 兼容性更差，不应直接替换；升级前需回归玩家入服、权限检查与命令上下文。
 - **No Chat Reports 2.9.1。** 双端安装，移除聊天消息签名并关闭客户端聊天举报相关功能；配置文件位于 `config/NoChatReports/`。
 - **CustomSkinLoader 15.2-Universal 与 3D Skin Layers。** CustomSkinLoader 的 Universal JAR 是适用于 Forge、NeoForge、Fabric 与 Quilt 的通用引导包，运行时加载内置的 `CustomSkinLoader-Common.jar`；其 NeoForge 元数据版本为 15.2，要求 NeoForge `>=20.5`、Minecraft `>=1.20.5`。3D Skin Layers 的兼容表将 CustomSkinLoader 标为部分支持，并指向兼容桥接模组 [SkinLayers3D-CustomSkinLoader-Bridge](https://modrinth.com/mod/skinlayers3d-customskinloader-bridge)；该桥接模组目前只提供 Minecraft 1.21.4 与 1.21.5 构建，项目说明称相关冲突自 1.21.4 起出现，1.21.1 没有对应构建，因此本包不包含该桥接模组。两者在 1.21.1 上同时启用时的渲染表现尚未经过运行时验证，需按安装检查清单确认。
 - **不包含光影包。** 客户端仅包含 Sodium、Iris 及两个兼容模组；光影包需另行放入实例的 `shaderpacks/` 目录。
 
-版本与依赖信息取自 Modrinth 项目元数据（整理日期 2026-12-30）。元数据与导出包已通过静态校验，尚未进行客户端或服务端运行时验证；检查项见 [安装与启动检查](docs/installation.md#启动检查)。
+版本与依赖信息取自 Modrinth 项目元数据（整理日期 2026-12-30）。元数据与导出包已通过静态校验；`0.1.1` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端成功启动，LuckPerms 5.4.150 权限处理器加载正常，离线验证模式生效。完整客户端、渲染、语音与游戏流程仍待按 [安装与启动检查](docs/installation.md#启动检查) 验证。
 
 ---
 

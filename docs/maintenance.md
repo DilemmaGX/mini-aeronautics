@@ -55,15 +55,15 @@ python scripts/build_dist.py
 
 ```text
 dist/
-├─ mini-aeronautics-0.1.0-client.zip
-├─ mini-aeronautics-0.1.0-server.zip
-├─ mini-aeronautics-0.1.0-client.mrpack
-├─ mini-aeronautics-0.1.0-server.mrpack
-├─ mini-aeronautics-0.1.0.mrpack
+├─ mini-aeronautics-0.1.1-client.zip
+├─ mini-aeronautics-0.1.1-server.zip
+├─ mini-aeronautics-0.1.1-client.mrpack
+├─ mini-aeronautics-0.1.1-server.mrpack
+├─ mini-aeronautics-0.1.1.mrpack
 └─ SHA256SUMS.txt
 ```
 
-`SHA256SUMS.txt` 覆盖 GitHub Release 的四个整合包附件（两个 zip、两个按侧 `.mrpack`）。通用 `mini-aeronautics-0.1.0.mrpack` 是上传到 Modrinth 的完整清单，不属于 GitHub Release 附件，也不写入该文件的校验和。GitHub Release 还会附带 `LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`。
+`SHA256SUMS.txt` 覆盖 GitHub Release 的四个整合包附件（两个 zip、两个按侧 `.mrpack`）。通用 `mini-aeronautics-0.1.1.mrpack` 是上传到 Modrinth 的完整清单，不属于 GitHub Release 附件，也不写入该文件的校验和。GitHub Release 还会附带 `LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`。
 
 `pack_names.py` 首次运行或遇到新锁定版本时访问 Modrinth API，并将显示版本写入 `scripts/mod_versions.json`。之后 `pack_names.py --check --offline`、`validate_pack.py` 与 CI 校验只读取该缓存。修改模组或版本后，需同时提交 `.pw.toml`、`index.toml` 与 `scripts/mod_versions.json`。
 
@@ -81,11 +81,11 @@ dist/
 
 ```powershell
 python scripts/validate_pack.py `
-  --client-zip dist/mini-aeronautics-0.1.0-client.zip `
-  --server-zip dist/mini-aeronautics-0.1.0-server.zip `
-  --mrpack dist/mini-aeronautics-0.1.0.mrpack `
-  --client-mrpack dist/mini-aeronautics-0.1.0-client.mrpack `
-  --server-mrpack dist/mini-aeronautics-0.1.0-server.mrpack
+  --client-zip dist/mini-aeronautics-0.1.1-client.zip `
+  --server-zip dist/mini-aeronautics-0.1.1-server.zip `
+  --mrpack dist/mini-aeronautics-0.1.1.mrpack `
+  --client-mrpack dist/mini-aeronautics-0.1.1-client.mrpack `
+  --server-mrpack dist/mini-aeronautics-0.1.1-server.mrpack
 ```
 
 ## 打包命名
@@ -133,6 +133,8 @@ packwiz serve
 7. 运行 `python scripts/build_dist.py` 校验全部产物。
 
 `packwiz update --all` 会同时更新全部锁定项。当前包中的 Sable、Sodium、Iris 与两个兼容模组存在版本约束，更新前需按 [INCLUDED-MODS.md](../INCLUDED-MODS.md#版本与兼容性说明) 评估整组版本。
+
+LuckPerms 在 1.21.1 上单独锁定 `5.4.150`（Modrinth 标记为 1.21.4）：`5.4.140` 会在玩家入服时触发 `Invalid player data`，`5.4.158` 与 `5.5.x` 在 1.21.1 上存在启动或命令兼容问题。更新该模组前需先回归玩家入服、权限检查与命令上下文。
 
 `.packwizignore` 用于排除仓库工具与文档。packwiz 会把未忽略、未列入索引的文件作为 overrides 写入导出包；`README.md`、`INCLUDED-MODS.md`、`LICENSE.md`、`THIRD-PARTY-NOTICES.md`、`docs/` 与 `scripts/` 均被排除。校验器还要求 zip 只包含两个根文件和 `overrides/mods/` 中的预期 jar，任何额外文件都会导致校验失败。如需随包分发配置，应放入明确的 overrides 路径，并同步调整校验逻辑与 `.packwizignore`。
 

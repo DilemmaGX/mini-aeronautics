@@ -82,9 +82,11 @@ java -jar neoforge-21.1.269-installer.jar --installServer
 | 模组 | 配置 |
 | --- | --- |
 | Simple Voice Chat | 客户端与服务端均需安装。语音数据使用 UDP，默认端口 `24454`；需在防火墙或云服务器安全组中放行该端口，或使用修改后的端口并同步给客户端 |
-| LuckPerms | 仅服务端安装。首次启动会生成配置与权限数据，通过控制台或游戏内命令管理组与权限节点 |
+| LuckPerms | 仅服务端安装，本包在 1.21.1 上选用 5.4.150。首次启动会生成配置与权限数据，通过控制台或游戏内命令管理组与权限节点；不要随意回退到 5.4.140 |
 | No Chat Reports | 客户端与服务端均安装。两端首次运行后会在各自实例的 `config/NoChatReports/` 下生成配置 |
 | Xaero's Minimap / Xaero's World Map | 主体功能在客户端运行；本包双端安装，服务端安装用于世界识别、服务端配置档及基于 LuckPerms 等权限系统的使用控制 |
+
+如需关闭正版验证，将服务端 `server.properties` 中的 `online-mode` 改为 `false`，并建议同时将 `enforce-secure-profile` 设为 `false`；保存后重启服务端生效。本包不管理 `server.properties`，托管面板重置服务器后应重新确认这两个值。
 
 ## 导出包形式
 
@@ -100,7 +102,7 @@ java -jar neoforge-21.1.269-installer.jar --installServer
 
 ## 启动检查
 
-以下项目尚未在真实环境中执行。首次发布或更换模组版本后，按此清单验证：
+`0.1.1` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成重装与启动，服务端模组加载、LuckPerms 5.4.150 初始化与离线验证模式均已确认。完整客户端、图形渲染、语音与下列游戏流程尚未逐项验证；首次发布或更换模组版本后，按此清单补全：
 
 - [ ] 使用 packwiz-installer、`client.mrpack` 或 Modrinth 通用 `.mrpack` 新建客户端实例，进入并退出世界。
 - [ ] 使用 `server.zip`、`server.mrpack` 或 packwiz-installer 完成服务端安装并启动，客户端可连接；确认服务端 `mods/` 中不存在 Sodium、Iris 等仅客户端模组。
