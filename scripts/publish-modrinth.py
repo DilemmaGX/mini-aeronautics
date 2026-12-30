@@ -89,6 +89,7 @@ def main() -> int:
         "project_id": args.project_id,
         "file_parts": ["file"],
         "primary_file": "file",
+        "featured": False,
     }
 
     if args.dry_run:
@@ -131,4 +132,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
