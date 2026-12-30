@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install pinned packwiz build
+        run: |
+          go install github.com/packwiz/packwiz@170b22d785959dda5876b54b7f16e1b807a57fb6
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Validate pack metadata
+        run: python3 scripts/validate_pack.py
+
+      - name: Build and validate client/server zip and .mrpack exports
+        run: python3 scripts/build_dist.py
+
+      - name: Check index.toml is committed and current
+        run: git diff --exit-code -- index.toml
+
+      - name: Upload test package
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-aeronautics-${{ github.sha }}
+          path: |
+            dist/*-client.zip
+            dist/*-server.zip
+            dist/*.mrpack
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14

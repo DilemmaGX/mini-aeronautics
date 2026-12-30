@@ -1,0 +1,109 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install pinned packwiz build
+        run: |
+          go install github.com/packwiz/packwiz@170b22d785959dda5876b54b7f16e1b807a57fb6
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Verify tag matches pack.toml version
+        run: python3 scripts/validate_pack.py --expect-version "${GITHUB_REF_NAME#v}"
+
+      - name: Build and validate client/server zip and .mrpack exports
+        run: python3 scripts/build_dist.py
+
+      - name: Check index.toml is committed and current
+        run: git diff --exit-code -- index.toml
+
+      - name: Generate release notes
+        run: python3 scripts/make_release_notes.py --tag "$GITHUB_REF_NAME" --output dist/release-notes.md
+
+      - name: Check Modrinth credentials
+        id: modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          if [ -n "$MODRINTH_TOKEN" ] && [ -n "$MODRINTH_PROJECT_ID" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Modrinth credentials are configured."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Modrinth credentials are incomplete."
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          EXTRA_ARGS=()
+          if [[ "$VERSION" == *-* ]]; then
+            EXTRA_ARGS+=(--prerelease)
+          fi
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/mini-aeronautics-${VERSION}-client.zip" \
+            "dist/mini-aeronautics-${VERSION}-server.zip" \
+            "dist/mini-aeronautics-${VERSION}-client.mrpack" \
+            "dist/mini-aeronautics-${VERSION}-server.mrpack" \
+            "dist/SHA256SUMS.txt" \
+            "LICENSE.md" \
+            "THIRD-PARTY-NOTICES.md" \
+            --title "mini-aeronautics ${VERSION}" \
+            --notes-file dist/release-notes.md \
+            "${EXTRA_ARGS[@]}"
+
+      - name: Publish to Modrinth
+        if: steps.modrinth.outputs.enabled == 'true'
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          case "$VERSION" in
+            *-alpha*) VERSION_TYPE=alpha ;;
+            *-*) VERSION_TYPE=beta ;;
+            *) VERSION_TYPE=release ;;
+          esac
+          python3 scripts/publish-modrinth.py \
+            --file "dist/mini-aeronautics-${VERSION}.mrpack" \
+            --version-number "$VERSION" \
+            --version-type "$VERSION_TYPE" \
+            --changelog-file dist/release-notes.md
+
+      - name: Note skipped Modrinth publish
+        if: steps.modrinth.outputs.enabled != 'true'
+        run: echo "::notice::Modrinth publish skipped. Set repository variable MODRINTH_PROJECT_ID and secret MODRINTH_TOKEN to enable it."

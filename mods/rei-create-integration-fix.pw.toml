@@ -1,0 +1,13 @@
+name = "REI Create Integration Fix (RCIF)"
+filename = "[界面]REI Create Integration Fix-1.2.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7wEDGkiK/versions/MiD2p4FP/rejei-1.2.1.jar"
+hash-format = "sha512"
+hash = "0e796f825f9cb9176d21b4ac94d71d4a3a80210ef04f72b0344e9206c87d998bc489b9b70dfdb11bbc9857c40e0e6f389bef78f80fbc68a5d90133274f7dce7c"
+
+[update]
+[update.modrinth]
+mod-id = "7wEDGkiK"
+version = "MiD2p4FP"

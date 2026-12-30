@@ -1,0 +1,200 @@
+# Packaged JAR naming table. `pack_names.py` turns each entry into:
+#   [用途]英文名-版本.jar
+# Purpose is 2-4 characters. Versions come from the pinned Modrinth version
+# (cached in mod_versions.json); add `version_override = "..."` only if the
+# automatic version label is unsuitable.
+
+[[mod]]
+project_id = "LNytGWDc"
+purpose = "玩法"
+en = "Create"
+
+[[mod]]
+project_id = "oWaK0Q19"
+purpose = "玩法"
+en = "Create Aeronautics"
+
+[[mod]]
+project_id = "R2OftAxM"
+purpose = "玩法"
+en = "Farmer's Delight"
+
+[[mod]]
+project_id = "T9PomCSv"
+purpose = "前置"
+en = "Sable"
+
+[[mod]]
+project_id = "nmoqTijg"
+purpose = "前置"
+en = "Sophisticated Core"
+
+[[mod]]
+project_id = "lhGA9TYQ"
+purpose = "前置"
+en = "Architectury API"
+
+[[mod]]
+project_id = "9s6osm5g"
+purpose = "前置"
+en = "Cloth Config API"
+
+[[mod]]
+project_id = "AANobbMI"
+purpose = "优化"
+en = "Sodium"
+
+[[mod]]
+project_id = "5ZwdcRci"
+purpose = "优化"
+en = "ImmediatelyFast"
+
+[[mod]]
+project_id = "NNAgCjsB"
+purpose = "优化"
+en = "Entity Culling"
+
+[[mod]]
+project_id = "LQ3K71Q1"
+purpose = "优化"
+en = "Dynamic FPS"
+
+[[mod]]
+project_id = "uXXizFIs"
+purpose = "优化"
+en = "FerriteCore"
+
+[[mod]]
+project_id = "nmDcB62a"
+purpose = "优化"
+en = "ModernFix"
+
+[[mod]]
+project_id = "Wnxd13zP"
+purpose = "优化"
+en = "Clumps"
+
+[[mod]]
+project_id = "r0v8vy1s"
+purpose = "优化"
+en = "Alternate Current"
+
+[[mod]]
+project_id = "KuNKN7d2"
+purpose = "优化"
+en = "Noisium"
+
+[[mod]]
+project_id = "2eT495vq"
+purpose = "优化"
+en = "Saturn"
+
+[[mod]]
+project_id = "c7m1mi73"
+purpose = "优化"
+en = "Packet Fixer"
+
+[[mod]]
+project_id = "JkxWVYwU"
+purpose = "优化"
+en = "Krypton Reno"
+
+[[mod]]
+project_id = "gvQqBUqZ"
+purpose = "优化"
+en = "Lithium"
+
+[[mod]]
+project_id = "YL57xq9U"
+purpose = "光影"
+en = "Iris Shaders"
+
+[[mod]]
+project_id = "owQyCHo4"
+purpose = "光影"
+en = "Iris Veil Compat"
+
+[[mod]]
+project_id = "ndHYMY2K"
+purpose = "光影"
+en = "Iris & Oculus Flywheel Compat"
+
+[[mod]]
+project_id = "nvQzSEkH"
+purpose = "界面"
+en = "Jade"
+
+[[mod]]
+project_id = "xuDOzCLy"
+purpose = "界面"
+en = "Jade Addons"
+
+[[mod]]
+project_id = "jCrJ4iGH"
+purpose = "界面"
+en = "Jade Sable Compat"
+
+[[mod]]
+project_id = "nfn13YXA"
+purpose = "界面"
+en = "REI"
+
+[[mod]]
+project_id = "7wEDGkiK"
+purpose = "界面"
+en = "REI Create Integration Fix"
+
+[[mod]]
+project_id = "EsAfCjCV"
+purpose = "界面"
+en = "AppleSkin"
+
+[[mod]]
+project_id = "Si9Uim4y"
+purpose = "界面"
+en = "Detail Armor Bar Reconstructed"
+
+[[mod]]
+project_id = "QdG47OkI"
+purpose = "界面"
+en = "Model Gap Fix"
+
+[[mod]]
+project_id = "1bokaNcj"
+purpose = "界面"
+en = "Xaero's Minimap"
+
+[[mod]]
+project_id = "NcUtCpym"
+purpose = "界面"
+en = "Xaero's World Map"
+
+[[mod]]
+project_id = "zV5r3pPn"
+purpose = "外观"
+en = "3D Skin Layers"
+
+[[mod]]
+project_id = "idMHQ4n2"
+purpose = "外观"
+en = "CustomSkinLoader"
+
+[[mod]]
+project_id = "9eGKb6K1"
+purpose = "功能"
+en = "Simple Voice Chat"
+
+[[mod]]
+project_id = "TyCTlI4b"
+purpose = "功能"
+en = "Sophisticated Backpacks"
+
+[[mod]]
+project_id = "qQyHxfxd"
+purpose = "安全"
+en = "No Chat Reports"
+
+[[mod]]
+project_id = "Vebnzrzj"
+purpose = "管理"
+en = "LuckPerms"

@@ -1,0 +1,196 @@
+hash-format = "sha256"
+
+[[files]]
+file = "mods/3dskinlayers.pw.toml"
+hash = "edc9040940d6b4bc692a0c54336b3dfdfafba52d63e842787d5606f307160790"
+metafile = true
+
+[[files]]
+file = "mods/alternate-current.pw.toml"
+hash = "c9992e6b52793137c6d297f5a1f60e2a7fa0779152b97ff94d74de356a2e1296"
+metafile = true
+
+[[files]]
+file = "mods/appleskin.pw.toml"
+hash = "17071245289459b4cc69ec88167b532ada5a052953d388edde7c8bd0068c7bed"
+metafile = true
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "f5c2bb5c31c8f0e2b878dc8d239cadda0930db6cb6021d9fb7fcd3e50d800669"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "971abb33433d79530cc661a3f6c5cee15f9196aaf8475774ac6d22995aae8542"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "2c086ea90c0c8321ff6ff0cbb78f30168dbc6de8b01b0865a7a22d3298c546b4"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics.pw.toml"
+hash = "ddb2d77c936879432ba18a219834ddb9082b461bcafd22bdb607cbd1ff4db23f"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "7cf1260c06945e0bfb4cb48773eec4aec258e27ab7bc9eb762385baaac4f5950"
+metafile = true
+
+[[files]]
+file = "mods/customskinloader.pw.toml"
+hash = "c2a6d52266457e28da0d1a7e891085c3b03945c090aa8536c790b54f6294adbf"
+metafile = true
+
+[[files]]
+file = "mods/detail-armor-bar-reconstructed.pw.toml"
+hash = "27a3fb89056d74fb2c38ac7b28e3a78378ced5c75f7898a8d6fc36cdd8f7e6e7"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "282091cedb8a04dd211fb80ee16b29b9aa96373b9fc935291aa7f02e78c13794"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "4bb13cf25c8947c29fd1e427162ed9eff3e7edd393907c5446ec778d7db9d2c5"
+metafile = true
+
+[[files]]
+file = "mods/farmers-delight.pw.toml"
+hash = "0338aded92c2384c3814f4f27a96c2739d715af2a9a3ad49386c7c3981f11aa6"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "c912f4092a90235f3d819da0b64f078f9f9b4d6a4ed22d1f8425c0c379c04d66"
+metafile = true
+
+[[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "2fca2388cd860588decef038f4db8a2b67683777eef43a2cdc82e886cbd354f1"
+metafile = true
+
+[[files]]
+file = "mods/iris-flw-compat.pw.toml"
+hash = "c3c0e05560e92cdcaf53bd0b5692819d6135d3c2516f4e600083f3d9c5a16acd"
+metafile = true
+
+[[files]]
+file = "mods/iris-veil-compat.pw.toml"
+hash = "4911f89e2e228476f500d30799f3543c721b3775fbf6e4f6482f97fed74665fb"
+metafile = true
+
+[[files]]
+file = "mods/iris.pw.toml"
+hash = "b6f9abab4b172b467ca3f7acb167eb03ef075cbf1f44cd1854b30f6d8bed5a9c"
+metafile = true
+
+[[files]]
+file = "mods/jade-addons-forge.pw.toml"
+hash = "4808682c53a00b82e2b8ec43dd59d2d72ea52156ba8f0049abbaef1ad0a4996f"
+metafile = true
+
+[[files]]
+file = "mods/jade-sable-compat.pw.toml"
+hash = "257aa2647182889ae5834652deaac46e8c6976abe30f457561dc6342d00fa587"
+metafile = true
+
+[[files]]
+file = "mods/jade.pw.toml"
+hash = "5de4d93c3ec1703150b09291b7f6c12591b2b4e6e5f1289bff43fff9a4733a50"
+metafile = true
+
+[[files]]
+file = "mods/krypton-fnp.pw.toml"
+hash = "f0846a48a7b149a875b322ddd1ea51e1b2c9eaab0282766287dbc803dd9b5b3b"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "b407331ab3254048e47fe5b29fa1ae276b10cd692b695bc13a8b42cff902a8f1"
+metafile = true
+
+[[files]]
+file = "mods/luckperms.pw.toml"
+hash = "fd0a3dadbf8bff93d2424d11c17872a983f3bb04db749510953c87c718bbd32a"
+metafile = true
+
+[[files]]
+file = "mods/modelfix.pw.toml"
+hash = "5e12f4ea2caa8ec5b263693bb9c82a03058014fb8eda5c3399cb997cbc322e1f"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "ab36495228bc7edf663a5631bd5dc492e62fc5ba4ce040ace146dad286692af8"
+metafile = true
+
+[[files]]
+file = "mods/no-chat-reports.pw.toml"
+hash = "d51760f4a01a58624cb0b1ddaa255cd2400a4147e73667614901ed89ed1dd458"
+metafile = true
+
+[[files]]
+file = "mods/noisium.pw.toml"
+hash = "5ac91eba97a47268180a264a344c28d965f0229e9650a3ad307a64aa77db8ba6"
+metafile = true
+
+[[files]]
+file = "mods/packet-fixer.pw.toml"
+hash = "2e52bfe6ae6f08ddb9bea8c302749f1795ce4fb3fc6f0900c08653f2e239220f"
+metafile = true
+
+[[files]]
+file = "mods/rei-create-integration-fix.pw.toml"
+hash = "60ded1737444645cacc2bb35180c58b9206bb6220066065f27cbfd784389e5a7"
+metafile = true
+
+[[files]]
+file = "mods/rei.pw.toml"
+hash = "34681db28827d4de10476b444f161044c73e25459416d33bd3bc00f35cd06f24"
+metafile = true
+
+[[files]]
+file = "mods/sable.pw.toml"
+hash = "4248d798c0b5740670462f87cff808567cf93af4b4d5da3c81673eb4d907fd0f"
+metafile = true
+
+[[files]]
+file = "mods/saturn.pw.toml"
+hash = "a197456822c915005b5da4c99f4e91b3e2656e9fe8e91aa78d604c03dab5d175"
+metafile = true
+
+[[files]]
+file = "mods/simple-voice-chat.pw.toml"
+hash = "6c5bdbb45ba6614a7fad046616afb1220c5763dc313c7557a26af88676be714f"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "0a851d5608fc1fc741422d1aca8e10b8a81fabb074ff9f4a30a8ec20c0c67c0f"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "62bbf59347c3b33753a6fc718ba288d91617bd7e129d5349a145559c4fb08cf3"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "2d095302645648855d5a7ba8a27a8e2413132eb603cec7e1d15b5ff9355bd4ff"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-minimap.pw.toml"
+hash = "2a719d74c7ceb2d6ce545d50620db0d7deb6b36aedf7219153b6eb8c48e49f64"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-world-map.pw.toml"
+hash = "99104a72add702fd18edd70da4646178e36932631fff67be81e0800e731f58e8"
+metafile = true

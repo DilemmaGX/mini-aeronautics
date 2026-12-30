@@ -1,0 +1,17 @@
+# Repository tooling is not part of the modpack and must not be exported as overrides.
+.git/
+.github/
+.gitignore
+.gitattributes
+.packwizignore
+.git*
+README.md
+INCLUDED-MODS.md
+LICENSE.md
+THIRD-PARTY-NOTICES.md
+docs/
+scripts/
+dist/
+*.mrpack
+__pycache__/
+*.py[cod]
