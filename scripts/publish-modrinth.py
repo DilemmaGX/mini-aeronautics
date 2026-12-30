@@ -90,6 +90,7 @@ def main() -> int:
         "file_parts": ["file"],
         "primary_file": "file",
         "featured": False,
+        "environment": "client_and_server",
     }
 
     if args.dry_run:
