@@ -57,7 +57,7 @@ metafile = true
 
 [[files]]
 file = "mods/dynamiccrosshair.pw.toml"
-hash = "41ddb2dfcf6b2d87bd52d0fb8dc9c8c3a7e3e83f9f1cbf9c495ab195333dfbd9"
+hash = "44cb33fdb579abdd8ce77beeb6fcd29c88f952f88f3e1f21f2365426030e5ec1"
 metafile = true
 
 [[files]]
@@ -82,7 +82,7 @@ metafile = true
 
 [[files]]
 file = "mods/inventory-profiles-next.pw.toml"
-hash = "ab503e89461dff879ee793253e173625b6ab868f570a371323ef725e567cf5ea"
+hash = "a64e3ca4e30c1f7d8f4ab81bc539ef51a37c088a59a76019adb04b6c18360235"
 metafile = true
 
 [[files]]
@@ -127,7 +127,7 @@ metafile = true
 
 [[files]]
 file = "mods/libipn.pw.toml"
-hash = "0d2a00252d64ed7d2d9b19994f7accb780304be61f3903d36e810714b414c6cb"
+hash = "c25c13a7a579794e791b0a4cd6a0e20aecf1325033e02053215acb363ea2a95b"
 metafile = true
 
 [[files]]
@@ -212,7 +212,7 @@ metafile = true
 
 [[files]]
 file = "mods/trade-cycling.pw.toml"
-hash = "b2dcebb6846f2835104715e6baf93a54fb6e606f2731b2fbfa35c3dd22c01874"
+hash = "d7f1003618db5338654a3a1347f146b1ab24d3d77bc51e02a8d281bf387aabb8"
 metafile = true
 
 [[files]]
