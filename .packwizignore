@@ -11,6 +11,7 @@ LICENSE.md
 THIRD-PARTY-NOTICES.md
 docs/
 scripts/
+branding/
 dist/
 *.mrpack
 __pycache__/

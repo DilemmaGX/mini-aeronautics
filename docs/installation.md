@@ -108,7 +108,7 @@ java -jar neoforge-21.1.269-installer.jar --installServer
 
 ## 启动检查
 
-`0.2.0` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成升级与启动，25 个服务端模组、LuckPerms 5.4.150 初始化、Hard 难度与离线验证模式均已确认。`0.3.0` 已通过本地静态构建校验，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth；该版本尚未进行服务端运行时测试。完整客户端、图形渲染、语音与下列游戏流程尚未逐项验证；首次发布或更换模组版本后，按此清单补全：
+`0.3.0` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成升级与启动，28 个服务端模组、LuckPerms 5.4.150 初始化、Hard 难度与离线验证模式均已确认。`0.3.1` 是品牌资产补丁版本，模组与资源包清单与 `0.3.0` 相同，已通过本地静态构建校验，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth；该版本未单独部署到托管服务器。完整客户端、图形渲染、语音与下列游戏流程尚未逐项验证；首次发布或更换模组版本后，按此清单补全：
 
 - [ ] 使用 packwiz-installer、`client.mrpack` 或 Modrinth 通用 `.mrpack` 新建客户端实例，进入并退出世界。
 - [ ] 使用 `server.zip`、`server.mrpack` 或 packwiz-installer 完成服务端安装并启动，客户端可连接；确认服务端 `mods/` 中不存在 Sodium、Iris 等仅客户端模组。

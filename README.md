@@ -4,7 +4,7 @@
 
 | 项目 | 当前值 |
 | --- | --- |
-| 整合包版本 | `0.3.0` |
+| 整合包版本 | `0.3.1` |
 | Minecraft | `1.21.1` |
 | NeoForge | `21.1.269` |
 | 模组与资源包 | 51 个模组：双端 24、仅客户端 23、仅服务端 4；另有 1 个仅客户端资源包 |
@@ -38,9 +38,17 @@ Release 同时附带 `LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`。`mini-aeronauti
 | [安装与启动检查](docs/installation.md) | 客户端与服务端安装、光影、服务端配置、启动检查项 |
 | [维护与发布](docs/maintenance.md) | 本地构建、校验范围、打包命名、模组变更、CI 与 Modrinth 发布 |
 
+## 品牌资产
+
+| 用途 | 文件 |
+| --- | --- |
+| 深色背景项目图标（Modrinth icon） | [icon-dark-512.png](branding/icon-dark-512.png)、[icon-dark-1024.png](branding/icon-dark-1024.png) |
+| 透明背景头图（项目头图） | [icon-512.png](branding/icon-512.png)、[icon-1024.png](branding/icon-1024.png) |
+| 可编辑母版 | [icon.svg](branding/icon.svg) |
+
 ## 验证状态
 
-`0.3.0` 的元数据与全部五种导出包已通过本地静态校验，覆盖清单、安装侧、哈希和文件白名单；发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth。该版本尚未进行服务端运行时测试。上一版 `0.2.0` 的服务端包已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成升级与启动：25 个服务端模组正常加载，LuckPerms 5.4.150 权限处理器初始化成功，服务端保持 Hard 难度并以离线验证模式运行。真实客户端的图形界面、渲染、语音与游戏流程尚未逐项验证，检查项见 [安装与启动检查](docs/installation.md#启动检查)。
+`0.3.1` 是品牌资产补丁版本，模组与资源包清单和 `0.3.0` 相同；其元数据与全部五种导出包已通过本地静态校验，覆盖清单、安装侧、哈希和文件白名单，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth，未单独部署到托管服务器。`0.3.0` 的服务端包已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成升级与启动：28 个服务端模组正常加载，LuckPerms 5.4.150 权限处理器初始化成功，服务端保持 Hard 难度并以离线验证模式运行。真实客户端的图形界面、渲染、语音与游戏流程尚未逐项验证，检查项见 [安装与启动检查](docs/installation.md#启动检查)。
 
 ## 许可证
 

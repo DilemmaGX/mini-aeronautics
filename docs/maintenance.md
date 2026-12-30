@@ -23,6 +23,12 @@ go install github.com/packwiz/packwiz@170b22d785959dda5876b54b7f16e1b807a57fb6
 ├─ INCLUDED-MODS.md            # 模组版本、安装侧与兼容性说明
 ├─ THIRD-PARTY-NOTICES.md      # 第三方模组许可证清单与再分发提示
 ├─ LICENSE.md                  # 项目原创内容的 BSD-3-Clause 许可证
+├─ branding/
+│  ├─ icon.svg                 # 透明方形 SVG 母版
+│  ├─ icon-512.png             # 512px 透明背景头图
+│  ├─ icon-1024.png            # 1024px 透明背景头图
+│  ├─ icon-dark-512.png        # 512px 深色背景项目图标
+│  └─ icon-dark-1024.png       # 1024px 深色背景项目图标
 ├─ docs/
 │  ├─ installation.md          # 安装、服务端配置与启动检查
 │  └─ maintenance.md           # 构建、维护与发布
@@ -56,15 +62,15 @@ python scripts/build_dist.py
 
 ```text
 dist/
-├─ mini-aeronautics-0.3.0-client.zip
-├─ mini-aeronautics-0.3.0-server.zip
-├─ mini-aeronautics-0.3.0-client.mrpack
-├─ mini-aeronautics-0.3.0-server.mrpack
-├─ mini-aeronautics-0.3.0.mrpack
+├─ mini-aeronautics-0.3.1-client.zip
+├─ mini-aeronautics-0.3.1-server.zip
+├─ mini-aeronautics-0.3.1-client.mrpack
+├─ mini-aeronautics-0.3.1-server.mrpack
+├─ mini-aeronautics-0.3.1.mrpack
 └─ SHA256SUMS.txt
 ```
 
-`SHA256SUMS.txt` 覆盖 GitHub Release 的四个整合包附件（两个 zip、两个按侧 `.mrpack`）。通用 `mini-aeronautics-0.3.0.mrpack` 是上传到 Modrinth 的完整清单，不属于 GitHub Release 附件，也不写入该文件的校验和。GitHub Release 还会附带 `LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`。
+`SHA256SUMS.txt` 覆盖 GitHub Release 的四个整合包附件（两个 zip、两个按侧 `.mrpack`）。通用 `mini-aeronautics-0.3.1.mrpack` 是上传到 Modrinth 的完整清单，不属于 GitHub Release 附件，也不写入该文件的校验和。GitHub Release 还会附带 `LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`。
 
 `pack_names.py` 首次运行或遇到新锁定版本时访问 Modrinth API，并将显示版本写入 `scripts/mod_versions.json`；该缓存与重命名只覆盖 `mods/`，资源包保留上游 ZIP 文件名。之后 `pack_names.py --check --offline`、`validate_pack.py` 与 CI 校验只读取该缓存。修改模组、资源包或版本后，需同时提交 `.pw.toml`、`index.toml` 与 `scripts/mod_versions.json`。
 
@@ -82,11 +88,11 @@ dist/
 
 ```powershell
 python scripts/validate_pack.py `
-  --client-zip dist/mini-aeronautics-0.3.0-client.zip `
-  --server-zip dist/mini-aeronautics-0.3.0-server.zip `
-  --mrpack dist/mini-aeronautics-0.3.0.mrpack `
-  --client-mrpack dist/mini-aeronautics-0.3.0-client.mrpack `
-  --server-mrpack dist/mini-aeronautics-0.3.0-server.mrpack
+  --client-zip dist/mini-aeronautics-0.3.1-client.zip `
+  --server-zip dist/mini-aeronautics-0.3.1-server.zip `
+  --mrpack dist/mini-aeronautics-0.3.1.mrpack `
+  --client-mrpack dist/mini-aeronautics-0.3.1-client.mrpack `
+  --server-mrpack dist/mini-aeronautics-0.3.1-server.mrpack
 ```
 
 ## 打包命名
@@ -143,7 +149,7 @@ Advancements Reloaded 的 1.21.1 NeoForge 构建均为 beta，当前锁定 0.6.1
 
 LuckPerms 在 1.21.1 上单独锁定 `5.4.150`（Modrinth 标记为 1.21.4）：`5.4.140` 会在玩家入服时触发 `Invalid player data`，`5.4.158` 与 `5.5.x` 在 1.21.1 上存在启动或命令兼容问题。更新该模组前需先回归玩家入服、权限检查与命令上下文。
 
-`.packwizignore` 用于排除仓库工具与文档。packwiz 会把未忽略、未列入索引的文件作为 overrides 写入导出包；`README.md`、`INCLUDED-MODS.md`、`LICENSE.md`、`THIRD-PARTY-NOTICES.md`、`docs/` 与 `scripts/` 均被排除。校验器还要求 zip 只包含两个根文件、`overrides/mods/` 中的预期 jar 与客户端 zip 的 `overrides/resourcepacks/SodiumTranslations.zip`，任何额外文件都会导致校验失败。如需随包分发配置，应放入明确的 overrides 路径，并同步调整校验逻辑与 `.packwizignore`。
+`.packwizignore` 用于排除仓库工具与文档。packwiz 会把未忽略、未列入索引的文件作为 overrides 写入导出包；`README.md`、`INCLUDED-MODS.md`、`LICENSE.md`、`THIRD-PARTY-NOTICES.md`、`docs/`、`scripts/` 与 `branding/` 均被排除。校验器还要求 zip 只包含两个根文件、`overrides/mods/` 中的预期 jar 与客户端 zip 的 `overrides/resourcepacks/SodiumTranslations.zip`，任何额外文件都会导致校验失败。如需随包分发配置，应放入明确的 overrides 路径，并同步调整校验逻辑与 `.packwizignore`。
 
 ## 许可证与再分发
 
@@ -173,25 +179,27 @@ LuckPerms 在 1.21.1 上单独锁定 `5.4.150`（Modrinth 标记为 1.21.4）：
 4. 创建 GitHub Release，上传客户端 zip、服务端 zip、客户端与服务端 `.mrpack`、`SHA256SUMS.txt`、`LICENSE.md` 与 `THIRD-PARTY-NOTICES.md`；
 5. 若 `MODRINTH_TOKEN` 与 `MODRINTH_PROJECT_ID` 均已配置，调用 `POST https://api.modrinth.com/v2/version` 上传通用 `mini-aeronautics-<版本>.mrpack`。未配置时 GitHub Release 仍会发布，Modrinth 步骤跳过并输出 notice。
 
+版本号遵循语义化版本：不改变模组集合与游戏功能的修复、文档、工作流或品牌资产更新提升 patch；新增或调整模组、玩法等向后兼容变更提升 minor；不兼容变更提升 major。例如 `0.3.0` → `0.3.1` 为品牌资产补丁。
+
 Modrinth 仅接收通用 `.mrpack`，不上传两个 zip 或两个按侧 `.mrpack`；按侧文件保留在 GitHub Release。版本类型由标签决定：
 
 | 标签示例 | GitHub Release | Modrinth `version_type` |
 | --- | --- | --- |
-| `v0.3.0` | 正式发布 | `release` |
-| `v0.3.0-beta.1` | 预发布 | `beta` |
-| `v0.3.0-alpha.1` | 预发布 | `alpha` |
+| `v0.3.1` | 正式发布 | `release` |
+| `v0.3.1-beta.1` | 预发布 | `beta` |
+| `v0.3.1-alpha.1` | 预发布 | `alpha` |
 
 同一个 Modrinth 版本号不可重复上传。
 
 ### 发布新版本
 
-1. 修改 `pack.toml` 的 `version`（例如 `0.2.0` → `0.3.0`）。模组有改动时，先更新 `scripts/mod_names.toml`、`mods/` 与 `scripts/mod_versions.json`；资源包有改动时更新 `resourcepacks/`。运行 `python scripts/pack_names.py` 和 `packwiz refresh`，并提交更新后的 `index.toml`。
+1. 修改 `pack.toml` 的 `version`（例如 `0.3.0` → `0.3.1`）。模组有改动时，先更新 `scripts/mod_names.toml`、`mods/` 与 `scripts/mod_versions.json`；资源包有改动时更新 `resourcepacks/`。运行 `python scripts/pack_names.py` 和 `packwiz refresh`，并提交更新后的 `index.toml`。
 2. 提交改动到 `main`，确认 CI 通过。
 3. 创建并推送与 `pack.toml` 一致的标签：
 
    ```bash
-   git tag v0.3.0
-   git push origin v0.3.0
+   git tag v0.3.1
+   git push origin v0.3.1
    ```
 
 4. 等待 Release 工作流完成。

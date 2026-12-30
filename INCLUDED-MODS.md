@@ -1,6 +1,6 @@
 # 包含的模组
 
-> **mini-aeronautics 0.3.0** · Minecraft 1.21.1 · NeoForge 21.1.269
+> **mini-aeronautics 0.3.1** · Minecraft 1.21.1 · NeoForge 21.1.269
 
 本表列出当前版本锁定的 **51** 个模组和 **1** 个资源包，按主要用途分组。名称链接到 Modrinth 项目页，作者链接到对应的 Modrinth 用户页（RCIF 作者链接到 GitHub）；完整版本号、下载地址与哈希见 [`mods/`](mods/) 与 [`resourcepacks/`](resourcepacks/) 下的 `.pw.toml` 文件。
 
@@ -148,7 +148,7 @@
 - **CustomSkinLoader 15.2-Universal（0.3.0 沿用）与 3D Skin Layers。** CustomSkinLoader 已包含在 0.2.0 中，0.3.0 沿用同一锁定版本，不重复添加。其 Universal JAR 是适用于 Forge、NeoForge、Fabric 与 Quilt 的通用引导包，运行时加载内置的 `CustomSkinLoader-Common.jar`；NeoForge 元数据版本为 15.2，要求 NeoForge `>=20.5`、Minecraft `>=1.20.5`。3D Skin Layers 的兼容表将 CustomSkinLoader 标为部分支持，并指向兼容桥接模组 [SkinLayers3D-CustomSkinLoader-Bridge](https://modrinth.com/mod/skinlayers3d-customskinloader-bridge)；该桥接模组目前只提供 Minecraft 1.21.4 与 1.21.5 构建，项目说明称相关冲突自 1.21.4 起出现，1.21.1 没有对应构建，因此本包不包含该桥接模组。两者在 1.21.1 上同时启用时的渲染表现尚未经过运行时验证，需按安装检查清单确认。
 - **不包含光影包。** 客户端包含 Sodium、Sodium Extra、Reese's Sodium Options、Iris 及两个兼容模组；光影包需另行放入实例的 `shaderpacks/` 目录。Sodium Extra 的可选 Greenlight 未安装，Reese's Sodium Options 的可选 Controlify 未安装；不兼容的 Sodium Options API 不在包内。
 
-版本与依赖信息取自 Modrinth 项目元数据（整理日期 2026-12-30）。`0.3.0` 的元数据与导出包已通过本地静态校验，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth；该版本尚未进行服务端运行时测试。上一版 `0.2.0` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成升级与启动，25 个服务端模组、LuckPerms 5.4.150 权限处理器、Hard 难度与离线验证模式均已确认。完整客户端、渲染、语音与游戏流程仍待按 [安装与启动检查](docs/installation.md#启动检查) 验证。
+版本与依赖信息取自 Modrinth 项目元数据（整理日期 2026-12-30）。`0.3.1` 是品牌资产补丁版本，模组与资源包清单与 `0.3.0` 相同；该版本的元数据与导出包已通过本地静态校验，发布工作流会重建同一组产物并将通用 `.mrpack` 上传至 Modrinth，未单独部署到托管服务器。`0.3.0` 已在 Modrinth Hosting 的 NeoForge 1.21.1 专用服务端完成升级与启动，28 个服务端模组、LuckPerms 5.4.150 权限处理器、Hard 难度与离线验证模式均已确认。完整客户端、渲染、语音与游戏流程仍待按 [安装与启动检查](docs/installation.md#启动检查) 验证。
 
 ---
 
