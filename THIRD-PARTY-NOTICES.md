@@ -1,6 +1,6 @@
 # Third-party notices
 
-This file lists the Modrinth-declared licenses for the 51 third-party mods and 1 third-party resource pack in the mini-aeronautics modpack. Data was collected from the Modrinth API on 2026-12-30. Licenses may be updated by their authors; check each project page before upgrading or redistributing.
+This file lists the Modrinth-declared licenses for the 53 third-party mods and 1 third-party resource pack in the mini-aeronautics modpack. Data was collected from the Modrinth API on 2026-12-30; Just Zoom and Konkrete were added on 2027-01-01. Licenses may be updated by their authors; check each project page before upgrading or redistributing.
 
 ## Scope
 
@@ -9,10 +9,11 @@ This file lists the Modrinth-declared licenses for the 51 third-party mods and 1
 - `.mrpack` files contain only Modrinth CDN download URLs, hashes, and necessary override files; they do not distribute third-party mod JARs or resource pack ZIPs. The modpack's `client.zip` and `server.zip` package third-party mod JARs as-is, and `client.zip` also contains the `Translations for Sodium` resource pack ZIP. The licenses and redistribution terms of each project continue to apply when these ZIPs are publicly distributed.
 - The “All-Rights-Reserved” and `LicenseRef-*` entries below are not OSI-approved open-source licenses. `LicenseRef-*` identifiers are custom Modrinth license identifiers; the actual terms are those on the corresponding project page and in text bundled inside the JAR.
 
-## License distribution (51 mods)
+## License distribution (53 mods)
 
 | License identifier | Mod count |
 | --- | ---: |
+| `Apache-2.0` | 1 |
 | `MIT` | 15 |
 | `LGPL-3.0-only` | 12 |
 | `LGPL-2.1-only` | 1 |
@@ -28,6 +29,7 @@ This file lists the Modrinth-declared licenses for the 51 third-party mods and 1
 | `LicenseRef-Polyform-Shield-1.0.0` | 1 |
 | `LicenseRef-PolyForm-Shield-License-1.0.0` | 1 |
 | `LicenseRef-Simulated-Project-License` | 1 |
+| `LicenseRef-DSMSLv3.1` | 1 |
 | `Unlicense` | 1 |
 | `WTFPL` | 1 |
 
@@ -38,6 +40,7 @@ One additional resource pack, `Translations for Sodium`, is licensed under `CC0-
 - **All-Rights-Reserved (7):** Sophisticated Core, Sophisticated Backpacks, Simple Voice Chat, Jade Addons, Xaero's Minimap, Xaero's World Map, and Trade Cycling. All rights reserved does not automatically permit redistribution; the GitHub Release ZIPs containing JARs are produced at the user's request, and publishing them in that form does not change the licensing status of these mods.
 - **AGPL-3.0-or-later (2):** Inventory Profiles Next and libIPN. Redistributing or modifying these projects requires fulfilling obligations such as providing source code and share-alike terms under the license.
 - **Jade** uses CC-BY-NC-SA-4.0, which includes non-commercial and share-alike conditions. Re-evaluate or remove this mod if commercial distribution is planned.
+- **Just Zoom** uses the project-declared `LicenseRef-DSMSLv3.1` (DSMSLv3.1), a custom Modrinth license identifier rather than an OSI-approved license. Read the terms linked from the project page before redistributing its JAR. **Konkrete** is licensed under `Apache-2.0`.
 - **Sodium and Sable** use PolyForm Shield; **Create** and **Create Aeronautics** use their own custom licenses; **Entity Culling and 3D Skin Layers** use the tr7zw Protective License. Refer to each project page for the latest text.
 - This project's BSD-3-Clause license does not cover third-party mods and does not imply endorsement or warranty by their authors.
 
@@ -67,6 +70,7 @@ One additional resource pack, `Translations for Sodium`, is licensed under `CC0-
 | libIPN | [onSQdWhM](https://modrinth.com/project/onSQdWhM) | `AGPL-3.0-or-later` — GNU Affero General Public License v3.0 or later |
 | Amber | [vjGZJDu5](https://modrinth.com/project/vjGZJDu5) | `MIT` — MIT License |
 | Konfig | [pp7kIrlM](https://modrinth.com/project/pp7kIrlM) | `MIT` — MIT License |
+| Konkrete | [J81TRJWm](https://modrinth.com/project/J81TRJWm) | `Apache-2.0` — Apache License 2.0 |
 
 ## Storage and backpacks
 
@@ -150,6 +154,7 @@ One additional resource pack, `Translations for Sodium`, is licensed under `CC0-
 | CustomSkinLoader | [idMHQ4n2](https://modrinth.com/project/idMHQ4n2) | `GPL-3.0-only` — GNU General Public License v3.0 only |
 | Dynamic Crosshair | [ZcR9weSm](https://modrinth.com/project/ZcR9weSm) | `LGPL-3.0-only` — GNU Lesser General Public License v3.0 only |
 | Inventory Profiles Next | [O7RBXm3n](https://modrinth.com/project/O7RBXm3n) | `AGPL-3.0-or-later` — GNU Affero General Public License v3.0 or later |
+| Just Zoom | [iAiqcykM](https://modrinth.com/project/iAiqcykM) | `LicenseRef-DSMSLv3.1` (custom terms; DSMSLv3.1) |
 
 ## Resource packs and localization
 

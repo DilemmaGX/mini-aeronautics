@@ -62,15 +62,15 @@ python scripts/build_dist.py
 
 ```text
 dist/
-├─ mini-aeronautics-0.3.1-client.zip
-├─ mini-aeronautics-0.3.1-server.zip
-├─ mini-aeronautics-0.3.1-client.mrpack
-├─ mini-aeronautics-0.3.1-server.mrpack
-├─ mini-aeronautics-0.3.1.mrpack
+├─ mini-aeronautics-0.3.2-client.zip
+├─ mini-aeronautics-0.3.2-server.zip
+├─ mini-aeronautics-0.3.2-client.mrpack
+├─ mini-aeronautics-0.3.2-server.mrpack
+├─ mini-aeronautics-0.3.2.mrpack
 └─ SHA256SUMS.txt
 ```
 
-`SHA256SUMS.txt` covers the four modpack attachments on the GitHub Release (two ZIPs and two side-specific `.mrpack` files). The universal `mini-aeronautics-0.3.1.mrpack` is the complete manifest uploaded to Modrinth; it is not a GitHub Release asset and is excluded from the checksum file. The GitHub Release also attaches `LICENSE.md` and `THIRD-PARTY-NOTICES.md`.
+`SHA256SUMS.txt` covers the four modpack attachments on the GitHub Release (two ZIPs and two side-specific `.mrpack` files). The universal `mini-aeronautics-0.3.2.mrpack` is the complete manifest uploaded to Modrinth; it is not a GitHub Release asset and is excluded from the checksum file. The GitHub Release also attaches `LICENSE.md` and `THIRD-PARTY-NOTICES.md`.
 
 On first use or when a new pinned version is encountered, `pack_names.py` queries the Modrinth API and writes the display versions to `scripts/mod_versions.json`. The cache and renaming apply only to `mods/`; resource packs keep their upstream ZIP filename. After that, `pack_names.py --check --offline`, `validate_pack.py`, and CI validation read only that cache. After changing a mod, resource pack, or version, commit the updated `.pw.toml` files, `index.toml`, and `scripts/mod_versions.json` together.
 
@@ -78,21 +78,21 @@ On first use or when a new pinned version is encountered, `pack_names.py` querie
 
 `scripts/validate_pack.py` and `scripts/build_dist.py` exit non-zero if any of the following checks fails:
 
-- **Metadata:** the name, SemVer version, Minecraft version, and NeoForge version in `pack.toml`; whether `index.toml` and every `.pw.toml` hash are current; whether all 51 mods and 1 resource pack are pinned to Modrinth projects, versions, and download URLs; whether `side` matches the expected set; whether mod `filename` values match the `[<purpose>]Name-version.jar` pattern generated from the naming table; and whether the resource pack has a valid `.zip` filename.
-- **Client ZIP:** the name, version, NeoForge loader, `files: []`, and `overrides` field in `manifest.json`; exactly 47 client mod JARs under `overrides/mods/` and exactly `SodiumTranslations.zip` under `overrides/resourcepacks/`; a SHA-512 match with metadata for every file; whether `modlist.html` lists the same 48 entries; and the absence of extra files.
+- **Metadata:** the name, SemVer version, Minecraft version, and NeoForge version in `pack.toml`; whether `index.toml` and every `.pw.toml` hash are current; whether all 53 mods and 1 resource pack are pinned to Modrinth projects, versions, and download URLs; whether `side` matches the expected set; whether mod `filename` values match the `[<purpose>]Name-version.jar` pattern generated from the naming table; and whether the resource pack has a valid `.zip` filename.
+- **Client ZIP:** the name, version, NeoForge loader, `files: []`, and `overrides` field in `manifest.json`; exactly 49 client mod JARs under `overrides/mods/` and exactly `SodiumTranslations.zip` under `overrides/resourcepacks/`; a SHA-512 match with metadata for every file; whether `modlist.html` lists the same 50 entries; and the absence of extra files.
 - **Server ZIP:** the same structural checks as the client ZIP, with exactly the 28 `both` and `server` mods and no resource packs or client-only mods. Any client-only entry fails validation.
-- **Universal `.mrpack`:** version and dependencies in `modrinth.index.json`, all 52 file entries (51 mods and 1 resource pack), download URLs and hashes, and the `client`/`server` environment flags.
-- **Side-specific `.mrpack` files:** standalone manifests filtered from the universal manifest. The client edition contains exactly 48 entries (47 mods and 1 resource pack, with download URLs and environment flags checked for all 48); the server edition contains exactly 28 mod entries. Hashes, environment flags, and the absence of extra embedded files are checked as well.
+- **Universal `.mrpack`:** version and dependencies in `modrinth.index.json`, all 54 file entries (53 mods and 1 resource pack), download URLs and hashes, and the `client`/`server` environment flags.
+- **Side-specific `.mrpack` files:** standalone manifests filtered from the universal manifest. The client edition contains exactly 50 entries (49 mods and 1 resource pack, with download URLs and environment flags checked for all 50); the server edition contains exactly 28 mod entries. Hashes, environment flags, and the absence of extra embedded files are checked as well.
 
 To validate existing exports separately:
 
 ```powershell
 python scripts/validate_pack.py `
-  --client-zip dist/mini-aeronautics-0.3.1-client.zip `
-  --server-zip dist/mini-aeronautics-0.3.1-server.zip `
-  --mrpack dist/mini-aeronautics-0.3.1.mrpack `
-  --client-mrpack dist/mini-aeronautics-0.3.1-client.mrpack `
-  --server-mrpack dist/mini-aeronautics-0.3.1-server.mrpack
+  --client-zip dist/mini-aeronautics-0.3.2-client.zip `
+  --server-zip dist/mini-aeronautics-0.3.2-server.zip `
+  --mrpack dist/mini-aeronautics-0.3.2.mrpack `
+  --client-mrpack dist/mini-aeronautics-0.3.2-client.mrpack `
+  --server-mrpack dist/mini-aeronautics-0.3.2-server.mrpack
 ```
 
 ## Packaged file naming
@@ -147,6 +147,8 @@ Add a client resource pack with the same `packwiz modrinth add --project-id <pro
 
 Every 1.21.1 NeoForge build of Advancements Reloaded is beta; the current pin is 0.6.1. LiteminerConfig+ only has Fabric builds, and Liteminer 4.8.0 already includes its own configuration, so it is not included. The NeoForge libraries for Liteminer 4.8.0 are Amber and Konfig, pinned automatically by packwiz.
 
+Just Zoom 3.1.0 and Konkrete 1.9.9 provide zoom on native NeoForge. Official Zoomify 1.21.1 builds are Fabric-only, so Zoomify and the Sinytra Connector compatibility stack are intentionally not included. Both Just Zoom and Konkrete are client-only; Just Zoom's NeoForge JAR requires Konkrete `[1.9.0,)`, NeoForge `>=21.1.47`, and Minecraft 1.21.1. Just Zoom uses its own `LicenseRef-DSMSLv3.1` terms; review them before redistribution.
+
 LuckPerms is pinned separately to `5.4.150` on 1.21.1 (Modrinth labels it for 1.21.4): `5.4.140` triggers `Invalid player data` when a player joins, while `5.4.158` and `5.5.x` have startup or command compatibility problems on 1.21.1. Before updating that mod, regression-test player login, permission checks, and command contexts.
 
 `.packwizignore` excludes repository tooling and documentation. packwiz treats non-ignored, unindexed files as overrides in exports; `README.md`, `INCLUDED-MODS.md`, `LICENSE.md`, `THIRD-PARTY-NOTICES.md`, `docs/`, `scripts/`, and `branding/` are all excluded. The validator also requires that each ZIP contain only the two root files, the expected JARs under `overrides/mods/`, and `overrides/resourcepacks/SodiumTranslations.zip` in the client ZIP; any extra file fails validation. To ship configuration with the pack, place it at an explicit overrides path and update both the validator and `.packwizignore`.
@@ -156,7 +158,7 @@ LuckPerms is pinned separately to `5.4.150` on 1.21.1 (Modrinth labels it for 1.
 Original build scripts, workflows, documentation, and packwiz configuration are licensed under BSD-3-Clause as stated in [`LICENSE.md`](../LICENSE.md). That license does not cover third-party mods, JARs, names, icons, or other assets; those remain under their own licenses. See [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md) for the full inventory and statistics.
 
 - `.mrpack` files contain only Modrinth download manifests, hashes, and necessary override files. They do not embed third-party mod JARs or resource pack ZIPs; resource pack entries require the client and are unsupported on the server.
-- `client.zip` and `server.zip` contain original third-party JARs downloaded from the Modrinth CDN, and `client.zip` also contains the CC0-1.0 `Translations for Sodium` resource pack ZIP. Check each project's terms before public distribution. The current 51-mod list includes 7 All-Rights-Reserved mods, 1 CC-BY-NC-SA-4.0 mod, 2 AGPL-3.0-or-later mods, and non-permissive licenses such as PolyForm Shield, Simulated Project License, Create Mod License, and tr7zw Protective License.
+- `client.zip` and `server.zip` contain original third-party JARs downloaded from the Modrinth CDN, and `client.zip` also contains the CC0-1.0 `Translations for Sodium` resource pack ZIP. Check each project's terms before public distribution. The current 53-mod list includes 7 All-Rights-Reserved mods, 1 CC-BY-NC-SA-4.0 mod, 2 AGPL-3.0-or-later mods, and non-permissive licenses such as PolyForm Shield, Simulated Project License, Create Mod License, tr7zw Protective License, and Just Zoom's DSMSLv3.1 terms.
 - Attach `LICENSE.md` and `THIRD-PARTY-NOTICES.md` to every release, and do not remove copyright or license notices. Any license change when adding or upgrading mods must be reflected in the third-party notices.
 
 ## CI
@@ -179,7 +181,7 @@ Original build scripts, workflows, documentation, and packwiz configuration are 
 4. Create a GitHub Release and upload the client ZIP, server ZIP, client and server `.mrpack` files, `SHA256SUMS.txt`, `LICENSE.md`, and `THIRD-PARTY-NOTICES.md`.
 5. If both `MODRINTH_TOKEN` and `MODRINTH_PROJECT_ID` are configured, call `POST https://api.modrinth.com/v2/version` to upload the universal `mini-aeronautics-<version>.mrpack`. Without these credentials, the GitHub Release still publishes and the Modrinth step is skipped with a notice.
 
-Version numbers follow semantic versioning for pack content: fixes, documentation, workflow, or branding asset updates that do not change the mod set or gameplay advance the patch number; backward-compatible additions or changes to mods and gameplay advance the minor number; incompatible changes advance the major number. For example, `0.3.0` → `0.3.1` was a branding patch.
+Version numbers use a three-part `x.y.z` scheme for pack content: the patch component covers small fixes, branding, documentation, workflow, and limited additive adjustments (for example, `0.3.0` → `0.3.1` for branding, and `0.3.1` → `0.3.2` for the client-only Just Zoom addition); larger backward-compatible content updates advance the minor component, and incompatible changes advance the major component. The maintainer chooses the increment for each release.
 
 Documentation-only changes do not require a version bump or a new release. README, guides, notices, and Modrinth description updates leave `pack.toml`, `index.toml`, and all export artifacts unchanged; commit and push them to `main` without creating a new tag. Version numbers identify pack snapshots, not documentation revisions. If a documentation update accompanies a new pack build, the version follows that build's content changes.
 
@@ -187,21 +189,21 @@ Modrinth accepts only the universal `.mrpack`; it does not receive the two ZIPs 
 
 | Tag example | GitHub Release | Modrinth `version_type` |
 | --- | --- | --- |
-| `v0.3.1` | Full release | `release` |
-| `v0.3.1-beta.1` | Prerelease | `beta` |
-| `v0.3.1-alpha.1` | Prerelease | `alpha` |
+| `v0.3.2` | Full release | `release` |
+| `v0.3.2-beta.1` | Prerelease | `beta` |
+| `v0.3.2-alpha.1` | Prerelease | `alpha` |
 
 The same Modrinth version number cannot be uploaded twice.
 
 ### Publishing a new version
 
-1. Change `version` in `pack.toml` (for example, `0.3.0` → `0.3.1`). When mods change, first update `scripts/mod_names.toml`, `mods/`, and `scripts/mod_versions.json`; when resource packs change, update `resourcepacks/`. Run `python scripts/pack_names.py` and `packwiz refresh`, then commit the updated `index.toml`.
+1. Change `version` in `pack.toml` (for example, `0.3.1` → `0.3.2`). When mods change, first update `scripts/mod_names.toml`, `mods/`, and `scripts/mod_versions.json`; when resource packs change, update `resourcepacks/`. Run `python scripts/pack_names.py` and `packwiz refresh`, then commit the updated `index.toml`.
 2. Commit the changes to `main` and confirm that CI passes.
 3. Create and push a tag matching `pack.toml`:
 
    ```bash
-   git tag v0.3.1
-   git push origin v0.3.1
+   git tag v0.3.2
+   git push origin v0.3.2
    ```
 
 4. Wait for the Release workflow to finish.

@@ -8,7 +8,7 @@ The commands below use the current repository path `DilemmaGX/mini-aeronautics`;
 
 ### Option 1: packwiz-installer automatic sync
 
-For Prism Launcher or MultiMC. Before each launch, the installer reads [pack.toml](../pack.toml) from the `main` branch, installs the `client` and `both` mods (47 total) and the 1 client resource pack under `resourcepacks/`, and skips server-only mods.
+For Prism Launcher or MultiMC. Before each launch, the installer reads [pack.toml](../pack.toml) from the `main` branch, installs the `client` and `both` mods (49 total) and the 1 client resource pack under `resourcepacks/`, and skips server-only mods.
 
 1. Create a Minecraft `1.21.1` instance with NeoForge `21.1.269`.
 2. Download [packwiz-installer-bootstrap v0.0.3](https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar) and place the bootstrapper in the instance's game directory (next to `options.txt`; called `minecraft` or `.minecraft` depending on the launcher).
@@ -98,23 +98,24 @@ To disable online-mode authentication, set `online-mode` to `false` in the serve
 
 | File | Internal structure | Use |
 | --- | --- | --- |
-| `mini-aeronautics-<version>-client.zip` | `manifest.json`, `modlist.html`, `overrides/mods/*.jar`, `overrides/resourcepacks/SodiumTranslations.zip` | Tools supporting CurseForge modpack format, or manual installation of 47 client mods and 1 resource pack |
+| `mini-aeronautics-<version>-client.zip` | `manifest.json`, `modlist.html`, `overrides/mods/*.jar`, `overrides/resourcepacks/SodiumTranslations.zip` | Tools supporting CurseForge modpack format, or manual installation of 49 client mods and 1 resource pack |
 | `mini-aeronautics-<version>-server.zip` | `manifest.json`, `modlist.html`, `overrides/mods/*.jar` | Manual installation of 28 server mods |
-| `mini-aeronautics-<version>-client.mrpack` | `modrinth.index.json` (48 entries, including 1 resource pack); downloaded from Modrinth, not embedded | Launchers supporting Modrinth format; GitHub Release attachment |
+| `mini-aeronautics-<version>-client.mrpack` | `modrinth.index.json` (50 entries, including 1 resource pack); downloaded from Modrinth, not embedded | Launchers supporting Modrinth format; GitHub Release attachment |
 | `mini-aeronautics-<version>-server.mrpack` | `modrinth.index.json` (28 entries); mods downloaded from Modrinth, not embedded | Server deployment tools supporting side-specific `.mrpack`; GitHub Release attachment |
-| `mini-aeronautics-<version>.mrpack` | `modrinth.index.json` (52 entries, including 1 resource pack); client/server environment flags; not embedded | Universal package uploaded automatically to Modrinth |
+| `mini-aeronautics-<version>.mrpack` | `modrinth.index.json` (54 entries, including 1 resource pack); client/server environment flags; not embedded | Universal package uploaded automatically to Modrinth |
 
 The two ZIPs have an empty `files` field, with mod files stored under `overrides/mods/`; the client ZIP also stores the resource pack under `overrides/resourcepacks/`, while the server ZIP contains no resource pack. This is because every mod and resource pack in the pack comes from Modrinth, and `packwiz curseforge export` writes Modrinth files directly into overrides rather than converting them into CurseForge project references. Neither ZIP includes a NeoForge installer.
 
 ## Startup checklist
 
-`0.3.0` has been upgraded and started on a Modrinth Hosting NeoForge 1.21.1 dedicated server; all 28 server mods, LuckPerms 5.4.150 initialization, Hard difficulty, and offline authentication mode were confirmed. `0.3.1` is the branding patch with the same mod and resource pack set as `0.3.0`. It passes local static build validation, and the release workflow rebuilds the same set of artifacts and uploads the universal `.mrpack` to Modrinth; this version has not been deployed separately to Modrinth Hosting. Full client, graphics, voice, and gameplay flows have not yet been verified item by item; after a first release or a mod version change, complete this checklist:
+`0.3.0` has been upgraded and started on a Modrinth Hosting NeoForge 1.21.1 dedicated server; all 28 server mods, LuckPerms 5.4.150 initialization, Hard difficulty, and offline authentication mode were confirmed. `0.3.2` adds native NeoForge Just Zoom 3.1.0 and its prerequisite Konkrete 1.9.9 on the client only. It passes local static build validation, and the release workflow rebuilds the same set of artifacts and uploads the universal `.mrpack` to Modrinth; this version has not been deployed separately to Modrinth Hosting, and its server mod set is unchanged from `0.3.0`. Full client, graphics, voice, and gameplay flows have not yet been verified item by item; after a first release or a mod version change, complete this checklist:
 
 - [ ] Create a new client instance with packwiz-installer, `client.mrpack`, or the Modrinth universal `.mrpack`; enter and leave a world.
 - [ ] Install and start the server with `server.zip`, `server.mrpack`, or packwiz-installer, and connect a client; confirm that client-only mods such as Sodium and Iris are absent from the server's `mods/` directory.
 - [ ] Enable Translations for Sodium in the client's Options → Resource Packs, confirm that the Sodium settings UI shows Simplified Chinese without resource-pack format warnings, and confirm that `resourcepacks/SodiumTranslations.zip` is installed.
 - [ ] Confirm that Resourcify 1.8.10 loads on the client with no missing-dependency errors in the log, and that Resourcify and Kotlin for Forge are absent from the server.
 - [ ] Confirm that Dynamic Crosshair 9.11, Inventory Profiles Next 2.2.5, libIPN 6.6.3, and Kotlin for Forge 5.14.0 load only on the client with no missing-dependency errors in the log, and that the server does not contain them. Enter a world and check that the crosshair switches correctly between empty hand, block, and entity targets, especially checking HUD and crosshair rendering with ImmediatelyFast installed.
+- [ ] Confirm that Just Zoom 3.1.0 and Konkrete 1.9.9 load only on the client with no missing-dependency errors, and that neither is present on the server. Test the zoom keybind and spyglass zoom behavior in a world.
 - [ ] Open the advancements screen and confirm that Advancements Reloaded 0.6.1 displays categories, search, and the progress tree correctly, with no Cloth Config missing or version warnings in the log; confirm that it is installed on the client only.
 - [ ] In creative mode, test Liteminer 4.8.0's vein mining and tree felling; confirm that Amber 11.7.1 and Konfig 0.10.3 load on both sides; check that Liteminer's own configuration entry is available. This pack does not include the Fabric-only LiteminerConfig+; do not install that add-on on the client.
 - [ ] In video settings, confirm that Reese's Sodium Options 2.2.6 renders the Sodium options screen properly and that Sodium Extra 0.9.5's extra options are available, with no Sodium version-mismatch warnings in the log; also run an Iris 1.8.14-beta.1 shader loading test.

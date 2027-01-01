@@ -258,3 +258,13 @@ en = "Sodium Extra"
 project_id = "Bh37bMuy"
 purpose = "界面"
 en = "Reese's Sodium Options"
+
+[[mod]]
+project_id = "iAiqcykM"
+purpose = "功能"
+en = "Just Zoom"
+
+[[mod]]
+project_id = "J81TRJWm"
+purpose = "前置"
+en = "Konkrete"

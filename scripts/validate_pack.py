@@ -77,6 +77,8 @@ EXPECTED_MODS = {
     "ZcR9weSm": ("Dynamic Crosshair", "client"),
     "O7RBXm3n": ("Inventory Profiles Next", "client"),
     "onSQdWhM": ("libIPN", "client"),
+    "iAiqcykM": ("Just Zoom", "client"),
+    "J81TRJWm": ("Konkrete", "client"),
     # Communication, moderation, and permissions
     "9eGKb6K1": ("Simple Voice Chat", "both"),
     "Vebnzrzj": ("LuckPerms", "server"),

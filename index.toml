@@ -126,8 +126,18 @@ hash = "5de4d93c3ec1703150b09291b7f6c12591b2b4e6e5f1289bff43fff9a4733a50"
 metafile = true
 
 [[files]]
+file = "mods/just-zoom.pw.toml"
+hash = "8ac6645fda6854424052233a02a0d01840e41bbda427ff09b4a47b1abba70208"
+metafile = true
+
+[[files]]
 file = "mods/konfig.pw.toml"
 hash = "cbace54274392a83ec60c5a8bf33d3d38f563c743574689b1704d6fae36a9a03"
+metafile = true
+
+[[files]]
+file = "mods/konkrete.pw.toml"
+hash = "9620fc423c732323bd6bc5c5063aa2059e43ae6bcc8ba5ca45cbb5096b146bd9"
 metafile = true
 
 [[files]]
